@@ -1,0 +1,3859 @@
+﻿<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Turno Vespertino BAZ</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+      :root {
+        --bg: #0b1220;
+        --card: #121a2b;
+        --muted: #8fa3c4;
+        --text: #e7efff;
+        --line: #23304a;
+        --accent: #3b82f6;
+        --ok: #22c55e;
+        --danger: #dc2626;
+        --warning: #f59e0b;
+        --info: #0ea5e9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        background: linear-gradient(180deg, #070b14, var(--bg));
+        color: var(--text);
+        min-height: 100vh;
+      }
+      header {
+        background: var(--card);
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+      }
+      .logo {
+        font-weight: bold;
+        font-size: 18px;
+      }
+      .nav-link {
+        color: var(--text) !important;
+        transition: all 0.3s ease;
+      }
+      .nav-link.active {
+        background-color: var(--accent) !important;
+        color: white !important;
+      }
+      .nav-link:hover {
+        transform: translateY(-2px);
+      }
+
+      /* BUSCADOR EN HEADER */
+      .search-container {
+        display: flex;
+        align-items: center;
+        width: 300px;
+      }
+      .search-input {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 8px 15px;
+        color: var(--text);
+        width: 100%;
+        font-size: 0.9rem;
+      }
+      .search-input:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+      }
+      .search-btn {
+        background: transparent;
+        border: none;
+        color: var(--text);
+        margin-left: -35px;
+        cursor: pointer;
+      }
+
+      .tab-content {
+        padding: 20px;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      /* SISTEMA SOLAR MEJORADO - CON ÓRBITAS FIJAS */
+      .solar-system {
+        position: relative;
+        height: 600px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 40px 0;
+        overflow: visible;
+      }
+
+      .sun {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(circle, #ff6b6b, #dc2626, #7f1d1d);
+        border-radius: 50%;
+        box-shadow: 0 0 60px #ef4444, 0 0 100px #ef4444aa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        color: white;
+        font-weight: bold;
+        font-size: 16px;
+        text-align: center;
+        animation: sunGlow 2s infinite alternate;
+      }
+
+      .sun:hover {
+        transform: scale(1.1);
+      }
+
+      @keyframes sunGlow {
+        0% {
+          box-shadow: 0 0 60px #ef4444, 0 0 100px #ef4444aa;
+        }
+        100% {
+          box-shadow: 0 0 80px #ef4444, 0 0 120px #ef4444, 0 0 150px #ef4444aa;
+        }
+      }
+
+      /* ÓRBITAS VISIBLES PERO ESTÁTICAS */
+      .orbit {
+        position: absolute;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      /* PLANETAS CON ANIMACIÓN PROPIA */
+      .planet-container {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform-origin: center;
+        pointer-events: none;
+      }
+
+      .planet {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: var(--card);
+        border: 2px solid var(--accent);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s ease;
+        text-align: center;
+        font-size: 11px;
+        padding: 10px;
+        cursor: pointer;
+        text-decoration: none !important;
+        color: var(--text) !important;
+        z-index: 5;
+        pointer-events: auto;
+        position: absolute;
+      }
+
+      .planet:hover {
+        transform: scale(1.15);
+        background-color: rgba(59, 130, 246, 0.2);
+        border-color: #60a5fa;
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+      }
+
+      /* TAMAÑOS DE ÓRBITAS */
+      .orbit-1 {
+        width: 300px;
+        height: 300px;
+      }
+      .orbit-2 {
+        width: 400px;
+        height: 400px;
+      }
+      .orbit-3 {
+        width: 500px;
+        height: 500px;
+      }
+      .orbit-4 {
+        width: 600px;
+        height: 600px;
+      }
+      .orbit-5 {
+        width: 700px;
+        height: 700px;
+      }
+
+      /* ANIMACIONES DE LOS PLANETAS */
+      .planet-container-1 {
+        width: 300px;
+        height: 300px;
+        animation: orbitPlanet 20s linear infinite;
+      }
+      .planet-container-2 {
+        width: 400px;
+        height: 400px;
+        animation: orbitPlanet 25s linear infinite reverse;
+      }
+      .planet-container-3 {
+        width: 500px;
+        height: 500px;
+        animation: orbitPlanet 30s linear infinite;
+      }
+      .planet-container-4 {
+        width: 600px;
+        height: 600px;
+        animation: orbitPlanet 35s linear infinite reverse;
+      }
+      .planet-container-5 {
+        width: 700px;
+        height: 700px;
+        animation: orbitPlanet 40s linear infinite;
+      }
+
+      @keyframes orbitPlanet {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* POSICIONES DE LOS PLANETAS (en el borde de sus contenedores) */
+      .planet-container-1 .planet {
+        top: -45px;
+      }
+      .planet-container-2 .planet {
+        top: -45px;
+      }
+      .planet-container-3 .planet {
+        top: -45px;
+      }
+      .planet-container-4 .planet {
+        top: -45px;
+      }
+      .planet-container-5 .planet {
+        top: -45px;
+      }
+
+      /* ESTILOS GENERALES PARA FORMULARIOS */
+      .card-custom {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 25px;
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        margin-top: 20px;
+      }
+
+      .btn-custom {
+        background: linear-gradient(135deg, var(--accent), #1d4ed8);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+      }
+
+      .btn-warning-custom {
+        background: linear-gradient(135deg, var(--warning), #d97706);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-warning-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4);
+      }
+
+      .btn-info-custom {
+        background: linear-gradient(135deg, var(--info), #0369a1);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-info-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(14, 165, 233, 0.4);
+      }
+
+      .rfc-box {
+        margin-top: 30px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border-left: 4px solid var(--ok);
+        border-radius: 8px;
+        text-align: center;
+        font-size: 1.1rem;
+      }
+
+      .rfc-box code {
+        color: var(--ok);
+        font-weight: bold;
+        font-size: 1.2rem;
+        background: rgba(34, 197, 94, 0.1);
+        padding: 4px 12px;
+        border-radius: 4px;
+      }
+
+      /* CATEGORÍAS DE PRODUCTOS */
+      .categoria-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+      }
+
+      .categoria-item {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .categoria-item:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+        background: rgba(59, 130, 246, 0.1);
+      }
+
+      .categoria-item.selected {
+        border-color: var(--ok);
+        background: rgba(34, 197, 94, 0.1);
+      }
+
+      .categoria-icon {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        color: var(--accent);
+      }
+
+      /* MAPA ESPECTACULAR */
+      .mapa-container {
+        position: relative;
+        margin: 30px 0;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        border: 2px solid var(--accent);
+      }
+
+      .mapa-header {
+        background: linear-gradient(135deg, var(--accent), #1d4ed8);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .mapa-frame {
+        width: 100%;
+        height: 450px;
+        border: none;
+      }
+
+      /* VIDEO YOUTUBE */
+      .video-container {
+        position: relative;
+        margin: 30px 0;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        border: 2px solid var(--danger);
+      }
+
+      .video-header {
+        background: linear-gradient(135deg, var(--danger), #991b1b);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .video-frame {
+        width: 100%;
+        height: 315px;
+        border: none;
+      }
+
+      /* CANALES DE PAGO */
+      .canales-pago {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .canal-item {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        transition: all 0.3s ease;
+      }
+
+      .canal-item:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .canal-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .canal-icon {
+        font-size: 2rem;
+        margin-right: 15px;
+        color: var(--accent);
+      }
+
+      .canal-image {
+        width: 100%;
+        border-radius: 8px;
+        margin: 15px 0;
+        max-height: 200px;
+        object-fit: cover;
+      }
+
+      /* TRANSICIONES SUAVES PARA CAMPOS */
+      .campo-dinamico {
+        transition: all 0.4s ease;
+        overflow: hidden;
+      }
+
+      .campo-oculto {
+        max-height: 0;
+        opacity: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+      }
+
+      .campo-visible {
+        max-height: 200px;
+        opacity: 1;
+        margin-bottom: 1rem !important;
+      }
+
+      /* EJEMPLOS DE CONVERSIÓN */
+      .examples {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: 20px;
+        font-size: 0.9rem;
+      }
+
+      .examples li {
+        margin-bottom: 8px;
+      }
+
+
+
+      /* ESTILOS PARA TUTORIALES */
+.tutorial-card {
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.tutorial-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent) !important;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.video-preview {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.video-preview:hover {
+  transform: scale(1.02);
+  box-shadow: 0 5px 15px rgba(220, 38, 38, 0.2);
+}
+
+.bg-gradient {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(0, 0, 0, 0.3));
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent), #1d4ed8);
+  color: white;
+  border: none;
+}
+
+.btn-outline-accent {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-outline-accent:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.tutorial-icon {
+  transition: all 0.3s ease;
+}
+
+.tutorial-card:hover .tutorial-icon {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .search-container {
+          width: 100%;
+          margin-top: 10px;
+        }
+
+        .solar-system {
+          height: 500px;
+        }
+
+        .orbit-1 {
+          width: 200px;
+          height: 200px;
+        }
+        .orbit-2 {
+          width: 280px;
+          height: 280px;
+        }
+        .orbit-3 {
+          width: 360px;
+          height: 360px;
+        }
+        .orbit-4 {
+          width: 440px;
+          height: 440px;
+        }
+        .orbit-5 {
+          width: 520px;
+          height: 520px;
+        }
+
+        .planet-container-1 {
+          width: 200px;
+          height: 200px;
+        }
+        .planet-container-2 {
+          width: 280px;
+          height: 280px;
+        }
+        .planet-container-3 {
+          width: 360px;
+          height: 360px;
+        }
+        .planet-container-4 {
+          width: 440px;
+          height: 440px;
+        }
+        .planet-container-5 {
+          width: 520px;
+          height: 520px;
+        }
+
+        .planet {
+          width: 70px;
+          height: 70px;
+          font-size: 9px;
+        }
+
+        .planet-container-1 .planet,
+        .planet-container-2 .planet,
+        .planet-container-3 .planet,
+        .planet-container-4 .planet,
+        .planet-container-5 .planet {
+          top: -35px;
+        }
+
+        .nav {
+          flex-wrap: wrap;
+        }
+
+        .nav-item {
+          margin-bottom: 5px;
+        }
+
+        .categoria-grid {
+          grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        }
+
+        .mapa-frame {
+          height: 350px;
+        }
+
+        .video-frame {
+          height: 250px;
+        }
+
+        .canales-pago {
+          grid-template-columns: 1fr;
+        }
+      }
+    
+
+/* =========================================================
+   TEMA CLARO ELEGANTE (DOMINANTE BLANCO) - PALETA
+   Azul:   #172E73
+   Azul 2: #6072A6
+   Marfil: #F2F0E9
+   Naranja:#F2A03D
+   Naranja2:#F27405
+========================================================= */
+:root{
+  color-scheme: light;
+  --c-blue:#172E73;
+  --c-blue2:#6072A6;
+  --c-ivory:#F2F0E9;
+  --c-orange:#F2A03D;
+  --c-orange2:#F27405;
+
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#fbfbfd;
+  --border:rgba(23,46,115,.14);
+  --shadow:0 14px 34px rgba(15,23,42,.10);
+
+  --txt:#0f172a;                 /* texto principal (negro suave) */
+  --muted:rgba(15,23,42,.68);    /* texto secundario */
+  --title:var(--c-blue);
+  --accent:var(--c-orange2);
+  --accent-2:var(--c-orange);
+  --focus:rgba(242,116,5,.22);
+
+  --radius:18px;
+}
+
+/* Fondo general */
+body{
+  background: linear-gradient(180deg, var(--c-ivory), #ffffff 45%);
+  color:var(--txt);
+}
+
+/* Contenedor / card principal (si existe) */
+.card, .container, .panel, .wrap, .box, .main, .app, .form-card, .section{
+  color:var(--txt);
+}
+
+/* Encabezados */
+h1,h2,h3,.title{
+  color:var(--title);
+}
+
+/* Labels */
+label, .form-label{
+  color:var(--c-blue);
+  font-weight:600;
+}
+
+/* Inputs - evitar letras blancas */
+input, select, textarea{
+  background:var(--surface) !important;
+  color:var(--txt) !important;
+  border:1px solid var(--border) !important;
+  border-radius:12px !important;
+  outline:none !important;
+  box-shadow:none !important;
+}
+input::placeholder, textarea::placeholder{
+  color:rgba(15,23,42,.45) !important;
+}
+input:focus, select:focus, textarea:focus{
+  border-color:rgba(242,116,5,.55) !important;
+  box-shadow:0 0 0 4px var(--focus) !important;
+}
+
+/* Botones */
+button, .btn{
+  border-radius:999px !important;
+}
+.btn-primary, .primary, .btn-primario{
+  background:var(--c-blue) !important;
+  border:1px solid rgba(23,46,115,.35) !important;
+  color:#fff !important;
+}
+.btn-primary:hover, .primary:hover, .btn-primario:hover{
+  background:#0f255f !important;
+}
+.btn-warning, .warning, .btn-accent, .btn-naranja{
+  background:var(--c-orange2) !important;
+  border:1px solid rgba(242,116,5,.35) !important;
+  color:#fff !important;
+}
+.btn-warning:hover, .warning:hover, .btn-accent:hover, .btn-naranja:hover{
+  background:#d96004 !important;
+}
+
+/* Área de texto generado */
+textarea#textoGenerado, #textoGenerado, .output textarea, .textarea-output{
+  background:var(--surface) !important;
+  color:var(--txt) !important;
+  border:1px solid var(--border) !important;
+}
+
+/* Pequeños chips / badges si existen */
+.badge, .chip{
+  background:rgba(96,114,166,.12);
+  border:1px solid rgba(96,114,166,.22);
+  color:var(--c-blue);
+}
+
+/* Quita estilos oscuros comunes */
+*[style*="color: white"], *[style*="color:#fff"]{
+  color:var(--txt) !important;
+}
+
+
+/* =========================================================
+   FIX: QUITAR ESTILO OSCURO DEL FORM (bg-dark2 / text-white)
+========================================================= */
+.bg-dark, .bg-dark2, .bg-dark3, .dark, .dark2{
+  background:#ffffff !important;
+}
+.text-white{
+  color:#0f172a !important;
+}
+.border-secondary{
+  border-color: rgba(23,46,115,.18) !important;
+}
+
+/* Card principal que estaba oscuro */
+.tab-pane .card, .tab-pane .glass, .tab-pane .glass-card, .tab-pane .form-card,
+.section-card, .tool-card, .content-card, .card-glass, .glass-container{
+  background:#ffffff !important;
+  color:#0f172a !important;
+  border:1px solid rgba(23,46,115,.14) !important;
+  box-shadow:0 14px 34px rgba(15,23,42,.10) !important;
+}
+
+/* Tabs: legibles */
+.nav-tabs, .nav-pills{
+  background: transparent !important;
+}
+.nav-tabs .nav-link, .nav-pills .nav-link{
+  color: rgba(23,46,115,.88) !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(23,46,115,.14) !important;
+  border-radius: 999px !important;
+  margin-right: 8px;
+}
+.nav-tabs .nav-link.active, .nav-pills .nav-link.active{
+  background: #F27405 !important;
+  color: #ffffff !important;
+  border-color: rgba(242,116,5,.35) !important;
+}
+
+/* Inputs dentro del card (por si hay clases que pisan) */
+.form-control, .form-select, textarea{
+  background:#ffffff !important;
+  color:#0f172a !important;
+  border-color: rgba(23,46,115,.14) !important;
+}
+
+/* =========================================================
+   FORZAR MODO CLARO (SIN SECCIONES OSCURAS)
+   Reasignamos variables originales (bg/card/text/line/accent)
+========================================================= */
+:root{
+  /* variables base del template original */
+  --bg: var(--c-ivory);
+  --card: #ffffff;
+  --muted: rgba(15,23,42,.62);
+  --text: var(--txt);
+  --line: var(--border);
+  --accent: var(--c-blue);
+
+  /* semánticas */
+  --warning: var(--c-orange);
+  --info: var(--c-blue2);
+  --ok: #03A64A;
+  --danger: #A61723;
+}
+
+/* Barra superior */
+header{
+  background: var(--c-blue) !important;
+  color:#fff !important;
+  border-bottom: 1px solid rgba(255,255,255,.18) !important;
+}
+header .logo{ color:#fff !important; }
+.search-input{
+  background:#ffffff !important;
+  color: var(--txt) !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+}
+.search-input:focus{
+  border-color: rgba(255,255,255,.65) !important;
+  box-shadow: 0 0 0 4px rgba(255,255,255,.18) !important;
+}
+.search-btn{ color:#ffffff !important; opacity:.95; }
+
+/* Cards y paneles */
+.card-custom{
+  background:#ffffff !important;
+  border-radius: var(--radius) !important;
+  border:1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+.rfc-box{
+  background: rgba(242,160,61,.16) !important;
+  border-left: 4px solid var(--c-orange2) !important;
+  color: var(--txt) !important;
+}
+.rfc-box code{
+  color: var(--c-orange2) !important;
+  background: rgba(242,116,5,.10) !important;
+}
+
+/* Bloques tipo “tarjeta” dentro de secciones */
+.examples, .categoria-item, .canal-item{
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--txt) !important;
+}
+.categoria-item:hover{
+  background: rgba(242,116,5,.10) !important;
+  border-color: rgba(242,116,5,.55) !important;
+}
+.categoria-item.selected{
+  background: rgba(3,166,74,.10) !important;
+  border-color: rgba(3,166,74,.55) !important;
+}
+.categoria-icon, .canal-icon{ color: var(--c-orange2) !important; }
+
+.canal-item:hover{
+  box-shadow: 0 12px 28px rgba(15,23,42,.12) !important;
+  border-color: rgba(242,116,5,.45) !important;
+}
+
+/* Contenedores de mapa / video */
+.mapa-container, .video-container{
+  box-shadow: var(--shadow) !important;
+  border-color: rgba(23,46,115,.22) !important;
+}
+.mapa-header{
+  background: linear-gradient(135deg, var(--c-blue), #0f255f) !important;
+}
+.video-container{ border-color: rgba(242,116,5,.30) !important; }
+.video-header{
+  background: linear-gradient(135deg, var(--c-orange2), #d96004) !important;
+}
+
+/* Sistema solar (no oscuro) */
+.orbit{ border: 1px solid rgba(23,46,115,.18) !important; }
+.planet{
+  background:#ffffff !important;
+  color: var(--txt) !important;
+  border-color: rgba(23,46,115,.35) !important;
+  box-shadow: 0 10px 25px rgba(15,23,42,.10) !important;
+}
+.planet:hover{
+  background: rgba(242,160,61,.20) !important;
+  border-color: rgba(242,116,5,.70) !important;
+  box-shadow: 0 14px 30px rgba(242,116,5,.18) !important;
+}
+.sun{
+  background: radial-gradient(circle, var(--c-orange), var(--c-orange2), #b64b00) !important;
+  box-shadow: 0 0 45px rgba(242,116,5,.50), 0 0 80px rgba(242,116,5,.22) !important;
+}
+
+/* Botones principales */
+.btn-custom{
+  background: linear-gradient(135deg, var(--c-blue), #0f255f) !important;
+}
+.btn-custom:hover{
+  box-shadow: 0 8px 22px rgba(23,46,115,.22) !important;
+}
+.btn-warning-custom{
+  background: linear-gradient(135deg, var(--c-orange2), #d96004) !important;
+}
+.btn-warning-custom:hover{
+  box-shadow: 0 8px 22px rgba(242,116,5,.22) !important;
+}
+.btn-info-custom{
+  background: linear-gradient(135deg, var(--c-blue2), var(--c-blue)) !important;
+}
+.btn-info-custom:hover{
+  box-shadow: 0 8px 22px rgba(96,114,166,.22) !important;
+}
+
+/* Asegurar tipografía en inputs */
+.form-control, .form-select, textarea, input, select{
+  color: var(--txt) !important;
+}
+
+/* =========================================================
+   OVERLAY PASSWORD (estilos)
+========================================================= */
+#tvGateOverlay{
+  position:fixed; inset:0;
+  background: rgba(242,240,233,.92);
+  backdrop-filter: blur(10px);
+  display:flex; align-items:center; justify-content:center;
+  z-index:99999;
+}
+#tvGateCard{
+  width:min(520px, 92vw);
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+#tvGateTop{
+  padding:16px 18px;
+  background: linear-gradient(135deg, var(--c-blue), #0f255f);
+  color:#fff;
+  display:flex; gap:12px; align-items:center;
+}
+#tvGateTop .badge-pill{
+  background: rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  padding:4px 10px;
+  font-size:12px;
+}
+#tvGateBody{ padding:18px; }
+#tvGateBody p{ margin:0 0 12px; color: rgba(15,23,42,.75); }
+#tvGateError{
+  display:none;
+  background: rgba(166,23,35,.08);
+  border:1px solid rgba(166,23,35,.18);
+  color:#7a0f19;
+  border-radius: 14px;
+  padding:10px 12px;
+  margin-bottom: 12px;
+}
+#tvGateActions{ display:flex; gap:10px; margin-top:12px; }
+#tvGateActions .btn{ flex:1; }
+#tvGateHint{
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(15,23,42,.55);
+  text-align:center;
+}
+
+
+/* FIX WhatsApp section (sin botones) */
+#msg_negativa_scriptllamada, #msg_familiar_scriptllamada{
+  width: 100% !important;
+  min-height: 120px;
+}
+
+
+/* Tip Jonathan */
+.small.text-muted b{ font-weight:700; }
+
+</style>
+<style id="tvPassStyle">
+  #tvPassOverlay{
+    position:fixed; inset:0; z-index:999999;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(0,0,0,.45);
+    backdrop-filter: blur(6px);
+  }
+  #tvPassCard{
+    width:min(420px, calc(100vw - 32px));
+    background:#fff;
+    border:1px solid rgba(23,46,115,.14);
+    border-radius:18px;
+    box-shadow:0 18px 50px rgba(15,23,42,.22);
+    padding:18px;
+  }
+  #tvPassCard h3{ margin:0 0 8px; color:#172E73; font-size:18px; }
+  #tvPassCard p{ margin:0 0 12px; color:rgba(15,23,42,.75); font-size:13px; }
+  #tvPassInput{
+    width:100%; padding:10px 12px; border-radius:12px;
+    border:1px solid rgba(23,46,115,.18);
+    outline:none;
+  }
+  #tvPassInput:focus{ box-shadow:0 0 0 4px rgba(242,116,5,.18); border-color:rgba(242,116,5,.45); }
+  
+#tvPassField{
+  position: relative;
+  width: 100%;
+}
+#tvPassToggle{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  padding:6px 8px;
+  border-radius:10px;
+  color:#172E73;
+  line-height:1;
+}
+#tvPassToggle:hover{
+  background: rgba(23,46,115,.06);
+}
+/* Deja espacio para el ícono */
+#tvPassInput{
+  padding-right: 44px !important;
+}
+#tvPassBtn{
+    margin-top:10px; width:100%;
+    padding:10px 12px; border-radius:999px;
+    border:none; cursor:pointer;
+    background:#172E73; color:#fff; font-weight:600;
+  }
+  #tvPassErr{ margin-top:8px; color:#A61723; font-size:12px; display:none; }
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Turno Vespertino BAZ</div>
+<div class="search-container">
+<input class="search-input" id="globalSearch" placeholder="Buscar en todas las secciones..." type="text"/>
+<button class="search-btn" onclick="buscarEnPagina()">
+<i class="fas fa-search"></i>
+</button>
+</div>
+</header>
+<div class="container py-3">
+<ul class="nav nav-pills justify-content-center mb-4" id="tabs">
+<li class="nav-item">
+<a class="nav-link active" data-bs-toggle="pill" href="#inicio">Inicio</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-bs-toggle="pill" href="#links">LINKS</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-bs-toggle="pill" href="#script">SCRIPT</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-bs-toggle="pill" href="#cierres">
+<i class="fas fa-paper-plane me-2"></i>CIERRES
+          </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-bs-toggle="pill" href="#promesas">PROMESAS</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-bs-toggle="pill" href="#pagos">PAGOS</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-bs-toggle="pill" href="#rmd">DEVOLUCIÓN ARTÍCULOS</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-bs-toggle="pill" href="#tipos">TIPOS DE PAGO</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-bs-toggle="pill" href="#maz">MAZ</a>
+</li>
+</ul>
+<div class="tab-content">
+<!-- PESTAÑA INICIO (sin cambios) -->
+<div class="tab-pane fade show active" id="inicio">
+<div class="text-center">
+<h2>🔢 Conversor de ID SCL <button type="button" class="btn btn-outline-secondary btn-sm ms-2" data-bs-toggle="modal" data-bs-target="#sclHelpModal" title="Guía rápida"><span aria-hidden="true">?</span></button></h2>
+<p>
+              Escribe el ID del cliente en formato CRM (ej: 1-33-9546-287308):
+            </p>
+<input class="form-control text-center w-50 mx-auto mb-3" id="sclInput" placeholder="Ej: 1-1-115-3348" type="text"/>
+<div class="d-flex justify-content-center gap-3">
+<button class="btn btn-primary" onclick="formatearSCL()">
+                Formatear a SCL
+              </button>
+<button class="btn btn-success" onclick="copiarSCL()">
+<i class="fas fa-copy me-2"></i>Copiar SCL
+              </button>
+</div>
+<p class="mt-3 fw-bold fs-5" id="sclResultado"></p>
+<div class="examples">
+<p class="mb-2"><strong>Ejemplos de conversión:</strong></p>
+<ul class="list-unstyled">
+<li>
+                  CRM: <code>1-33-9546-287308</code> → SCL:
+                  <code>01-33-09546-287308</code>
+</li>
+<li>
+                  CRM: <code>1-1-9305-1797769</code> → SCL:
+                  <code>01-01-09305-1797769</code>
+</li>
+<li>
+                  CRM: <code>1-1-115-3348</code> → SCL:
+                  <code>0101-00115-0334-8</code>
+</li>
+<li>
+                  CRM: <code>1-1-2048-9058</code> → SCL:
+                  <code>0101-02048-0905-8</code>
+</li>
+</ul>
+</div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#negocioHelpModal" title="Escalas de negociación">
+    <span class="me-1" aria-hidden="true">?</span> Escalas de negociación
+  </button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#creditosHelpModal" title="Tipos de créditos">
+    <span class="me-1" aria-hidden="true">?</span> Tipos de créditos
+  </button>
+<button type="button" class="btn btn-outline-secondary btn-help" data-bs-toggle="modal" data-bs-target="#beneficiosHelpModal">
+  ⚖️ Mini tutorial: Beneficios vs consecuencias
+</button>
+<button type="button" class="btn btn-outline-secondary btn-help" data-bs-toggle="modal" data-bs-target="#habilidadesHelpModal">
+  🧠 Mini tutorial: Habilidades de Seguimiento
+</button>
+</div>
+</div>
+<!-- PESTAÑA LINKS MEJORADA -->
+<div class="tab-pane fade" id="links">
+<div class="solar-system">
+<a class="sun" href="https://apps5-maximus.mitrol.cloud/webpad/" target="_blank">
+      MITROL
+    </a>
+<div class="orbit orbit-1"></div>
+<div class="orbit orbit-2"></div>
+<div class="orbit orbit-3"></div>
+<div class="orbit orbit-4"></div>
+<div class="orbit orbit-5"></div>
+<div class="planet-container planet-container-1">
+<a class="planet" href="https://www.sclpcj.com.mx:7071/SCLWeb/index.do" target="_blank">
+<i class="fas fa-globe fa-2x mb-2"></i><br/>SCL - BAZ
+      </a>
+</div>
+<div class="planet-container planet-container-2">
+<a class="planet" href="https://portal.smartSeguimiento.com/Caelum/wallet/statements" target="_blank">
+<i class="fas fa-briefcase fa-2x mb-2"></i><br/>SMART
+      </a>
+</div>
+<div class="planet-container planet-container-3">
+<a class="planet" href="https://desarrollo.biconsultores.com.mx/franquiciaCancun-crm/agenda-promesas" target="_blank">
+<i class="fas fa-clipboard-list fa-2x mb-2"></i><br/>CRM
+      </a>
+</div>
+<div class="planet-container planet-container-4">
+<a class="planet" href="https://www2.repuve.gob.mx:8443/ciudadania/" target="_blank">
+<i class="fas fa-car fa-2x mb-2"></i><br/>REPUVE
+      </a>
+</div>
+<div class="planet-container planet-container-5">
+<a class="planet" href="https://www.elektra.mx/consulta-tu-factura" target="_blank">
+<i class="fas fa-receipt fa-2x mb-2"></i><br/>Factura
+      </a>
+</div>
+</div>
+<!-- TARJETAS INFORMATIVAS PARA FORMULARIOS GOOGLE -->
+<div class="row mt-4">
+<!-- FORMULARIO NUEVOS PLANES -->
+<div class="col-md-6 mb-4">
+<div class="card-custom h-100">
+<div class="d-flex align-items-center mb-3">
+<div class="me-3">
+<i class="fas fa-file-contract fa-2x text-accent"></i>
+</div>
+<div>
+<h5 class="mb-0">Nuevos Planes Generado</h5>
+</div>
+</div>
+<div class="mb-3">
+<div class="alert alert-info border-info mb-3">
+<i class="fas fa-lightbulb me-2"></i>
+<strong>Tip:</strong> No olvides el segmento del cliente
+          </div>
+<div class="formulario-info">
+<h6 class="text-accent mb-2">TIPO DE ESQUEMA *</h6>
+<ul class="list-unstyled mb-3">
+<li><i class="fas fa-circle text-success me-2" style="font-size: 0.5rem;"></i> PLAN NUEVO</li>
+<li><i class="fas fa-circle text-success me-2" style="font-size: 0.5rem;"></i> LIQUIDACIÓN SIN DESCUENTO (PAGO SIN DESCUENTO)</li>
+</ul>
+</div>
+<div class="d-grid gap-2">
+<a class="btn btn-outline-accent" href="https://docs.google.com/forms/d/e/1FAIpQLSdB4Y5qn620k0idHj95cP-QrUOlLBJmoSbbseAQpkFWFxkcHQ/viewform">
+<i class="fas fa-external-link-alt me-2"></i>Abrir Formulario
+            </a>
+</div>
+</div>
+</div>
+</div>
+<!-- FORMULARIO SEGUIMIENTOS -->
+<div class="col-md-6 mb-4">
+<div class="card-custom h-100">
+<div class="d-flex align-items-center mb-3">
+<div class="me-3">
+<i class="fas fa-clipboard-check fa-2x text-accent"></i>
+</div>
+<div>
+<h5 class="mb-0">Seguimientos</h5>
+</div>
+</div>
+<div class="alert alert-warning bg-dark2 border-warning mb-3">
+<i class="fas fa-exclamation-circle me-2"></i>
+<strong>Recordatorio:</strong> Selecciona el trámite correcto
+        </div>
+<div class="formulario-info">
+<h6 class="text-accent mb-2">TRÁMITE A REALIZAR *</h6>
+<ul class="list-unstyled mb-3">
+<li><i class="fas fa-circle text-primary me-2" style="font-size: 0.5rem;"></i> REGISTRO DE PAGO</li>
+<li><i class="fas fa-circle text-primary me-2" style="font-size: 0.5rem;"></i> REGISTRO DE PROMESA</li>
+</ul>
+<h6 class="text-accent mb-2">TIPO DE ESQUEMA *</h6>
+<ul class="list-unstyled">
+<li><i class="fas fa-circle text-info me-2" style="font-size: 0.5rem;"></i> RECURRENTE</li>
+<li><i class="fas fa-circle text-info me-2" style="font-size: 0.5rem;"></i> RMD</li>
+<li><i class="fas fa-circle text-info me-2" style="font-size: 0.5rem;"></i> PAGO INTENCIÓN</li>
+<li><i class="fas fa-circle text-info me-2" style="font-size: 0.5rem;"></i> LIQUIDACIÓN CON DESCUENTO (PAGO CON DESCUENTO)</li>
+</ul>
+</div>
+<div class="d-grid gap-2 mt-3">
+<a class="btn btn-outline-accent" href="https://docs.google.com/forms/d/e/1FAIpQLSc8qNfcOYlLynD4UJnU7FZoYbA62w6dEAhV4-2Ns7pXIRhQTQ/viewform?usp=header">
+<i class="fas fa-external-link-alt me-2"></i>Abrir Formulario
+          </a>
+</div>
+</div>
+</div>
+</div>
+<div class="rfc-box">
+    RFC Genérico para facturación: <code>XAXX010101000</code>
+</div>
+</div>
+<!-- PESTAÑA SCRIPT (sin cambios) -->
+<div class="tab-pane fade" id="script">
+<div class="card-custom">
+<h3><i class="fas fa-comments me-2"></i>Script de Seguimiento</h3>
+<ul class="list-group list-group-flush bg-transparent">
+<li class="list-group-item bg-transparent text-white border-secondary">
+<i class="fas fa-clock me-2 text-warning"></i>
+                "¿A qué hora exacta puede realizar el pago hoy mismo?"
+              </li>
+<li class="list-group-item bg-transparent text-white border-secondary">
+<i class="fas fa-money-bill-wave me-2 text-success"></i>
+                "Necesito monto y hora para registrar el compromiso."
+              </li>
+<li class="list-group-item bg-transparent text-white border-secondary">
+<i class="fas fa-handshake me-2 text-primary"></i>
+                "Podemos mantener el convenio con un pago de intención mínimo."
+              </li>
+</ul>
+</div>
+<!-- SCRIPT TOOLKIT (APERTURA + SONDEO + CIERRES + OBJECIONES) -->
+<div class="card-custom mt-4">
+<h3><i class="fas fa-bolt me-2 text-warning"></i>Toolkit de llamada (10–30s)</h3>
+<div class="accordion" id="acc-script-toolkit">
+<!-- APERTURA -->
+<div class="accordion-item">
+<h2 class="accordion-header" id="h-open">
+<button aria-controls="c-open" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#c-open" data-bs-toggle="collapse" type="button">
+<i class="fas fa-phone-alt me-2"></i> Apertura (enganche rápido)
+                  </button>
+</h2>
+<div aria-labelledby="h-open" class="accordion-collapse collapse" data-bs-parent="#acc-script-toolkit" id="c-open">
+<div class="accordion-body">
+<div class="p-3 rounded mb-3" style="border:1px dashed rgba(0,0,0,.18); background:#f8fafc;">
+  <div class="fw-bold mb-2">🛡️ Script con titular (filtro de seguridad)</div>
+  <div class="mb-1"><b>A:</b> Buenos días/tardes, ¿tengo el gusto de hablar con el Sr./Srita. <u>____</u>? ¿<b>Es usted</b>?</div>
+  <div class="mb-1"><b>B:</b> …</div>
+  <div class="mb-1"><b>A:</b> Mi nombre es <u>____</u>, le llamo del Equipo de atención de Entidad demo referente al adeudo que presenta con el banco.</div>
+  <div class="mb-1"><b>A:</b> ¿Cuál fue el motivo del atraso? <span class="badge bg-warning text-dark">Siempre pregunta</span></div>
+  <div class="mb-1"><b>B:</b> …</div>
+  <div class="mb-0"><b>A:</b> Entiendo. Y actualmente, ¿cómo se encuentra para negociar?</div>
+</div>
+<div class="mt-3 p-3 rounded" style="border:1px dashed rgba(23,46,115,.25); background:#f8fafc;">
+  <div class="fw-bold mb-2">📞 Script de llamada de entrada (Etiqueta telefónica)</div>
+  <div class="small text-muted mb-2">Objetivo: enganchar en 10–30s, identificar al cliente y amarrar el motivo del atraso para negociar.</div>
+
+  <div class="mb-2"><span class="badge bg-primary-subtle text-primary border">A:</span> Buenas tardes, se comunica al Equipo de atención de Entidad demo, le atiende <b>[TU NOMBRE]</b>.</div>
+  <div class="mb-2"><span class="badge bg-secondary-subtle text-dark border">B:</span> …</div>
+  <div class="mb-2"><span class="badge bg-primary-subtle text-primary border">A:</span> ¿Con quién tengo el gusto?</div>
+  <div class="mb-2"><span class="badge bg-secondary-subtle text-dark border">B:</span> …</div>
+
+  <div class="mb-2"><span class="badge bg-primary-subtle text-primary border">A:</span> ¿En qué lo puedo ayudar? <span class="text-danger fw-semibold">(Importante: siempre realizar esta pregunta)</span></div>
+  <div class="mb-2"><span class="badge bg-secondary-subtle text-dark border">B:</span> …</div>
+
+  <div class="mb-2"><span class="badge bg-primary-subtle text-primary border">A:</span> Entiendo. ¿Cómo obtuvo nuestro número telefónico? <span class="text-danger fw-semibold">(Importante: siempre realizar esta pregunta)</span></div>
+  <div class="mb-2"><span class="badge bg-secondary-subtle text-dark border">B:</span> …</div>
+
+  <div class="mb-2"><span class="badge bg-primary-subtle text-primary border">A:</span> ¿Me puede ayudar con el número telefónico a donde le llegó su mensaje?</div>
+  <div class="mb-2"><span class="badge bg-primary-subtle text-primary border">A:</span> ¿Me puede ayudar con su número de cliente? Por favor.</div>
+
+  <div class="mt-3 small text-muted">
+    Nota: sigue la escala de negociación. Sondea qué decía el mensaje/carteo/blaster que recibió y úsalo a tu favor para ofrecer el máximo descuento disponible.
+  </div>
+</div>
+
+<ul class="mb-0">
+<li><b>Validación:</b> “Bueno, ¿con <span class="badge bg-secondary">NOMBRE DEL cliente</span>?”</li>
+<li><b>Presentación:</b> “Le habla <span class="badge bg-secondary">TU NOMBRE</span>, gestor del área de Seguimiento de Entidad demo.”</li>
+<li><b>Permiso (control de tiempo):</b> “¿Tiene <b>20 segundos</b>?”</li>
+<li><b>Gancho:</b> “Hoy aún podemos <b>mantener el convenio</b> con un <b>pago de intención</b> mínimo.”</li>
+<li><b>Pregunta clave:</b> “¿Qué <b>monto</b> y a qué <b>hora exacta</b> puede abonar <b>hoy</b>?”</li>
+</ul>
+<hr class="my-3"/>
+<small class="text-muted">
+                      Tip: si responde “no puedo”, pasa a <b>Sondeo rápido</b> (causa + capacidad + fecha real).
+                    </small>
+</div>
+</div>
+</div>
+<!-- SONDEO -->
+<div class="accordion-item">
+<h2 class="accordion-header" id="h-sondeo">
+<button aria-controls="c-sondeo" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#c-sondeo" data-bs-toggle="collapse" type="button">
+<i class="fas fa-search me-2"></i> Sondeo rápido (por qué dejó de pagar + capacidad)
+                  </button>
+</h2>
+<div aria-labelledby="h-sondeo" class="accordion-collapse collapse" data-bs-parent="#acc-script-toolkit" id="c-sondeo">
+<div class="accordion-body">
+<div class="row g-3">
+<div class="col-md-6">
+<h6 class="mb-2">Diagnóstico (2–3 preguntas)</h6>
+<ul class="mb-0">
+<li>“¿Qué pasó específicamente para que dejara de pagar?”</li>
+<li>“¿Actualmente cuenta con <b>empleo</b> o algún ingreso?”</li>
+<li>“¿Qué está haciendo para <b>regularizar</b> la cuenta?”</li>
+</ul>
+</div>
+<div class="col-md-6">
+<h6 class="mb-2">Predicción (si sí seguirá o no)</h6>
+<ul class="mb-0">
+<li>“Si hoy no puede, ¿qué <b>día y hora exacta</b> sí puede?”</li>
+<li>“¿Su pago es por <b>semana</b>, <b>quincena</b> o <b>mes</b>?”</li>
+<li>“De 0 a 10, ¿qué tan seguro está de cumplir lo que me diga?”</li>
+</ul>
+</div>
+</div>
+<hr class="my-3"/>
+<h6 class="mb-2">Preguntas de conciencia (breves)</h6>
+<ul class="mb-0">
+<li>“¿Qué tan importante es para usted <b>evitar que el saldo siga aumentando</b>?”</li>
+<li>“Si lo dejamos para después, ¿qué cree que pase en 7–15 días?”</li>
+<li>“¿Qué necesita para cumplir: <b>fecha</b>, <b>referencia</b>, <b>canal de pago</b> o apoyo de alguien?”</li>
+</ul>
+<hr class="my-3" />
+<div class="fw-bold mb-2">🔎 Preguntas cerradas (control)</div>
+<ul class="mb-3">
+  <li><b>Control:</b> ¿Tiene alguna duda sobre el servicio que le he indicado?</li>
+  <li><b>Alternativa:</b> ¿Le gusta que le regrese la llamada a las 10 h o a las 12 h?</li>
+  <li><b>Refleja:</b> Así que, ¿desea dejar de recibir llamadas de Seguimiento, verdad?</li>
+</ul>
+
+<div class="fw-bold mb-2">🧩 Preguntas abiertas (diagnóstico)</div>
+<ul class="mb-0">
+  <li>¿A qué se debe el motivo real de su atraso en el pago?</li>
+  <li>¿Cuál es su ingreso mensual actual?</li>
+  <li>¿De qué depende el pago?</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- CIERRE EXPRESS - NORMAL -->
+<div class="accordion-item">
+<h2 class="accordion-header" id="h-cierre-normal">
+<button aria-controls="c-cierre-normal" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#c-cierre-normal" data-bs-toggle="collapse" type="button">
+<i class="fas fa-check-circle me-2 text-success"></i> Cierre express (Gestor normal)
+                  </button>
+</h2>
+<div aria-labelledby="h-cierre-normal" class="accordion-collapse collapse" data-bs-parent="#acc-script-toolkit" id="c-cierre-normal">
+<div class="accordion-body">
+<ol class="mb-0">
+<li><b>Confirmar:</b> “Perfecto. Queda compromiso por <b>$MONTO</b> hoy a las <b>HORA</b>.”</li>
+<li><b>WhatsApp:</b> “¿Este número tiene WhatsApp? Para mandarle <b>referencia</b> y <b>opciones de pago</b>.”</li>
+<li><b>Control:</b> “Le envío en 1 minuto. ¿Me confirma cuando le aparezca?”</li>
+<li><b>Cierre:</b> “Si se le complica, avíseme <b>antes</b> de la hora para ajustar y no perder el convenio.”</li>
+</ol>
+</div>
+</div>
+</div>
+<!-- CIERRE EXPRESS - CICERÓN -->
+<div class="accordion-item">
+<h2 class="accordion-header" id="h-cierre-ciceron">
+<button aria-controls="c-cierre-ciceron" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#c-cierre-ciceron" data-bs-toggle="collapse" type="button">
+<i class="fas fa-gavel me-2"></i> Cierre express (Cicerón / demanda)
+                  </button>
+</h2>
+<div aria-labelledby="h-cierre-ciceron" class="accordion-collapse collapse" data-bs-parent="#acc-script-toolkit" id="c-cierre-ciceron">
+<div class="accordion-body">
+<p class="mb-2">
+<b>Objetivo:</b> mantener gestión activa y solicitar revisión de estatus con evidencia de intención (sin discutir detalles con terceros). 
+                    </p>
+<ol class="mb-0">
+<li><b>Enmarcar:</b> “Hoy estamos en etapa de <b>gestión previa</b>. Con un <b>pago de intención</b> puedo registrar voluntad y solicitar revisión de estatus.”</li>
+<li><b>Decisor:</b> “¿Usted toma este tipo de decisiones o lo platica con alguien más?”</li>
+<li><b>Si menciona esposo/familia:</b> “¿Lo puede poner en altavoz 30 segundos para confirmar <b>monto y hora</b>?”</li>
+<li><b>Cerrar:</b> “Entonces queda <b>$MONTO</b> hoy a las <b>HORA</b>. ¿Este número tiene WhatsApp para enviarle la referencia?”</li>
+</ol>
+</div>
+</div>
+</div>
+<!-- NEGATIVA DE PAGO -->
+<div class="accordion-item">
+<h2 class="accordion-header" id="h-negativa">
+<button aria-controls="c-negativa" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#c-negativa" data-bs-toggle="collapse" type="button">
+<i class="fas fa-times-circle me-2 text-danger"></i> Negativa de pago (registro y salida limpia)
+                  </button>
+</h2>
+<div aria-labelledby="h-negativa" class="accordion-collapse collapse" data-bs-parent="#acc-script-toolkit" id="c-negativa">
+<div class="accordion-body">
+<ul class="mb-0">
+<li>“Para dejarlo asentado: ¿me confirma entonces que <b>hoy</b> no realizará <b>ningún pago</b> ni de intención?”</li>
+<li>“¿Qué <b>día</b> y <b>hora exacta</b> sí puede?”</li>
+<li>“¿Qué canal usará: app, sucursal, corresponsalía?”</li>
+<li>“Si hoy no es posible, ¿autoriza que registremos <b>negativa</b> o prefiere un <b>monto mínimo</b> para mantener gestión activa?”</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- OBJECIONES -->
+<div class="accordion-item">
+<h2 class="accordion-header" id="h-obj">
+<button aria-controls="c-obj" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#c-obj" data-bs-toggle="collapse" type="button">
+<i class="fas fa-shield-alt me-2"></i> Manejo de objeciones (respuestas modelo)
+                  </button>
+</h2>
+<div aria-labelledby="h-obj" class="accordion-collapse collapse" data-bs-parent="#acc-script-toolkit" id="c-obj">
+<div class="accordion-body">
+<div class="mb-3">
+<b>A) Consignación de pago</b>
+<div class="text-muted">“Si se trata de consignación, necesitamos que nos compartan el soporte de la misma y, en su caso, el resto del adeudo para regularizar totalmente.”</div>
+</div>
+<div class="mb-3">
+<b>B) Demandas desactualizadas</b>
+<div class="text-muted">“Aunque sea de meses o años anteriores, los montos se siguen actualizando. Puede solicitar la actualización para conocer el saldo vigente.”</div>
+</div>
+<div class="mb-3">
+<b>C) Desechamiento de demanda</b>
+<div class="text-muted">“Si se desechó, se impugnó mediante los recursos correspondientes. Para validar el estatus, solicite la actualización y registre que se generó apelación.”</div>
+</div>
+<div class="mb-0">
+<b>D) “¿Sí hacen acciones reales?”</b>
+<div class="text-muted">“Existen casos con demanda admitida, recurso de apelación presentado y sentencia resuelta a favor del Banco.”</div>
+</div>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+  <h2 class="accordion-header" id="h-tercero">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c-tercero" aria-expanded="false" aria-controls="c-tercero">
+      👥 Script con tercero o familiar (cuando no está el titular)
+    </button>
+  </h2>
+  <div id="c-tercero" class="accordion-collapse collapse" aria-labelledby="h-tercero" data-bs-parent="#acc-script-toolkit">
+    <div class="accordion-body">
+      <div class="alert alert-secondary py-2 mb-3">
+        <b>Regla:</b> Mantén confidencialidad. No des montos/detalles del adeudo. Solo deja recado para que el titular se comunique.
+      </div>
+
+      <div class="p-3 rounded" style="border:1px dashed rgba(0,0,0,.18); background:#fff;">
+        <div class="fw-bold mb-2">Identificación</div>
+        <div class="mb-1"><b>A:</b> Buenos días/tardes, ¿tengo el gusto con el Sr./Srita. <u>____</u>?</div>
+        <div class="mb-1"><b>B:</b> No se encuentra.</div>
+        <div class="mb-1"><b>A:</b> ¿En qué horario puedo localizarlo?</div>
+        <div class="mb-1"><b>B:</b> …</div>
+        <div class="mb-1"><b>A:</b> ¿Tiene algún número donde me pueda localizar con él/ella?</div>
+        <div class="mb-1"><b>B:</b> …</div>
+        <div class="mb-1"><b>B:</b> ¿Quién lo busca?</div>
+        <div class="mb-3"><b>A:</b> Mi nombre es <u>____</u> del Equipo de atención de Entidad demo; es referente a una situación que necesita atender el Sr./Srita. <u>____</u>.</div>
+
+        <div class="fw-bold mb-2">Mensaje</div>
+        <div class="mb-2"><b>A:</b> Le voy a dejar un mensaje, ¿me apoya con algo con qué anotar, por favor?</div>
+        <div class="mb-2"><b>A:</b> Menciónele al Sr./Srita. <u>____</u> que es de suma importancia que se comunique con nosotros para atender la situación que mantiene con el banco.
+          <span class="badge bg-info text-dark">Deja tu nombre + número del Equipo de atención</span>
+        </div>
+
+        <div class="fw-bold mb-2">Cierre (parentesco + confirmación)</div>
+        <div class="mb-1"><b>A:</b> Disculpe, ¿con quién tuve el gusto?</div>
+        <div class="mb-1"><b>B:</b> …</div>
+        <div class="mb-1"><b>A:</b> Gracias, ¿qué parentesco tiene con el Sr./Srita. <u>____</u>?</div>
+        <div class="mb-2"><b>B:</b> …</div>
+        <div class="mb-0"><b>A:</b> Por último, ¿me puede apoyar repitiendo el mensaje que le acabo de proporcionar, por favor?</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENSAJES RÁPIDOS -->
+<div class="accordion-item">
+<h2 class="accordion-header" id="h-wa">
+<button aria-controls="c-wa" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#c-wa" data-bs-toggle="collapse" type="button">
+<i class="fab fa-whatsapp me-2 text-success"></i> Mensajes rápidos WhatsApp
+                  </button>
+</h2>
+<div aria-labelledby="h-wa" class="accordion-collapse collapse" data-bs-parent="#acc-script-toolkit" id="c-wa">
+<div class="accordion-body">
+<div class="row g-3">
+<div class="col-12">
+<div class="fw-bold mb-1">Apertura (reactivar plan / descuento)</div>
+<textarea class="form-control" id="msg_apertura_scriptllamada" rows="4">Hola (NOMBRE DEL CLIENTE), tenemos información pendiente para compartirle. Responda “ME INTERESA” y un asesor le dará seguimiento por el canal autorizado.</textarea>
+<div class="small text-muted mt-2">Tip: reemplaza <b>(NOMBRE DEL CLIENTE)</b> antes de enviar.</div>
+</div>
+<div class="col-12">
+<div class="fw-bold mb-1">Seguimiento sin respuesta</div>
+<textarea class="form-control" id="msg_negativa_scriptllamada" rows="3">Hola (NOMBRE DEL CLIENTE), seguimos atentos para apoyarle. Puede responder este mensaje y un asesor retomará su caso.</textarea>
+<div class="small text-muted mt-2">Tip: reemplaza <b>(NOMBRE DEL CLIENTE)</b> antes de enviar.</div>
+</div>
+<div class="col-12">
+<div class="fw-bold mb-1">Recado de contacto</div>
+<textarea class="form-control" id="msg_familiar_scriptllamada" rows="4">Buen día. Buscamos a (NOMBRE DEL CLIENTE) para dar seguimiento a una solicitud. ¿Podría comentarle que se comunique con el equipo? Gracias.</textarea>
+<div class="small text-muted mt-2">Tip: reemplaza <b>(NOMBRE DEL CLIENTE)</b> antes de enviar.</div>
+</div>
+<div class="col-12">
+<div class="alert alert-info mb-0 py-2">
+<small>💡 Sugerencia: envía primero <b>Apertura</b>. Si no responde, usa <b>Negativa</b>. Si no localizas, usa <b>Recado a familiar</b>.</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><!-- /accordion -->
+</div>
+</div>
+<!-- PESTAÑA CIERRES - MEJORADA CON DÍAS DE CORTE -->
+<div class="tab-pane fade" id="cierres">
+<div class="card-custom">
+<h3>
+<i class="fas fa-whatsapp me-2 text-success"></i> Generador de
+              Mensajes WhatsApp
+            </h3>
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">Nombre del cliente</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="w_nombre" placeholder="Ej: Juan Pérez"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">ID Cliente (CRM)</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="w_crm" placeholder="Ej: 1-1-115-3348"/>
+<small class="text-muted">Formato: zona-region-cuenta-consecutivo</small>
+</div>
+<div class="col-md-3 mb-3" id="wgrp_inicial">
+<label class="form-label">Pago Inicial</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="w_inicial" placeholder="Ej: 500"/>
+</div>
+<div class="col-md-3 mb-3" id="wgrp_total">
+<label class="form-label">Pago Total</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="w_total" placeholder="Ej: 5000"/>
+</div>
+<div class="col-md-3 mb-3" id="wgrp_semanal">
+<label class="form-label">Pago Semanal</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="w_semanal" placeholder="Ej: 1000"/>
+</div>
+<div class="col-md-3 mb-3">
+<label class="form-label">Días de Corte</label>
+<select class="form-control bg-dark2 text-white border-secondary" id="w_dias_corte">
+<option value="lunes">Lunes</option>
+<option value="martes">Martes</option>
+<option value="miércoles">Miércoles</option>
+<option selected="" value="jueves">Jueves</option>
+<option value="viernes">Viernes</option>
+<option value="sábado">Sábado</option>
+<option value="domingo">Domingo</option>
+</select>
+</div>
+<div class="col-md-6 mb-3" id="wgrp_fecha">
+<label class="form-label">Fecha de inicio</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="w_fecha" type="date"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Tu nombre</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="w_asesor" value="Ángel"/>
+</div>
+</div>
+<div class="row g-2 mt-3 align-items-end">
+  <div class="col-md-6">
+    <label class="form-label">Tipo de mensaje</label>
+    <select class="form-control bg-white text-dark" id="w_tipo_msg" onchange="whatsTipoChange()">
+      <option value="plan_pago" selected>Plan de Pagos</option>
+      <option value="pago_intencion">Pago de Intención</option>
+      <option value="liquidacion">Liquidación</option>
+      <option value="recordatorio">Recordatorio</option>
+      <option value="cambio_admin">Cambio Administrativo</option>
+      <option value="rmd">RMD (Devolución)</option>
+      <option value="rmd_pp">RMD (Préstamos Personales)</option>
+    </select>
+  </div>
+  <div class="col-md-6 d-grid">
+    <button class="btn btn-custom" type="button" onclick="generarWhatsApp()">
+      <i class="fas fa-bolt me-2"></i>Generar mensaje
+    </button>
+  </div>
+</div>
+
+<textarea class="form-control mt-4 bg-white text-dark" id="w_resultado" rows="8" placeholder="Aquí aparecerá el mensaje generado..."></textarea>
+<button class="btn btn-success mt-3 w-100" onclick="copiarTexto('w_resultado')">
+<i class="fas fa-copy me-2"></i>Copiar Mensaje al Portapapeles
+            </button>
+</div>
+</div>
+<!-- PESTAÑA PROMESAS - MEJORADA CON CAMPOS DINÁMICOS -->
+<!-- PESTAÑA PROMESAS - MEJORADA CON CAMPOS COMPLETOS -->
+<div class="tab-pane fade" id="promesas">
+<div class="card-custom">
+<h3><i class="fas fa-clipboard-check me-2"></i>Registro de Promesas</h3>
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">Nombre del cliente</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_nombre" placeholder="Ej: Juan Pérez"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">ID Cliente (CRM)</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_crm" placeholder="Ej: 1-1-115-3348"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Tipo de Promesa</label>
+<select class="form-control bg-dark2 text-white border-secondary" id="p_tipo" onchange="mostrarCamposPromesa()">
+<option value="">Selecciona tipo</option>
+<option value="plan_recurrente">Plan Recurrente (Migración ADC)</option>
+<option value="plan_pago">Plan de Pago</option>
+<option value="pago_intencion">Pago de Intención</option>
+<option value="liquidacion">Liquidación</option>
+<option value="rmd">RMD (Devolución)</option>
+<option value="rmd_pp">RMD (Préstamos Personales)</option>
+</select>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Asesor responsable</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_asesor" value="Ángel"/>
+</div>
+<!-- CAMPOS QUE SIEMPRE APARECEN -->
+<div class="col-md-6 mb-3 campo-dinamico" id="p_fecha_div">
+<label class="form-label">Fecha de inicio</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_fecha" type="date"/>
+</div>
+<div class="col-md-6 mb-3 campo-dinamico" id="p_monto_div">
+<label class="form-label">Monto Total</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_monto" placeholder="Ej: 5000"/>
+</div>
+<!-- CAMPOS PARA PLAN RECURRENTE -->
+<div class="col-md-6 mb-3 campo-dinamico campo-oculto" id="p_pago_inicial_realizado_div">
+<label class="form-label">Pago Inicial Realizado</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_pago_inicial_realizado" placeholder="Ej: 3065"/>
+</div>
+<div class="col-md-6 mb-3 campo-dinamico campo-oculto" id="p_pago_semanal_realizado_div">
+<label class="form-label">Pago Semanal Realizado</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_pago_semanal_realizado" placeholder="Ej: 1254"/>
+</div>
+<!-- CAMPOS PARA PLAN DE PAGO -->
+<div class="col-md-6 mb-3 campo-dinamico campo-oculto" id="p_pago_inicial_div">
+<label class="form-label">Pago Inicial (Pi)</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_pago_inicial" placeholder="Ej: 5000"/>
+</div>
+<div class="col-md-6 mb-3 campo-dinamico campo-oculto" id="p_pago_semanal_div">
+<label class="form-label">Pago Semanal</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_pago_semanal" placeholder="Ej: 1700"/>
+</div>
+<div class="col-md-6 mb-3 campo-dinamico campo-oculto" id="p_semanas_div">
+<label class="form-label">Plazo (Ej: 4/52)</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_semanas" placeholder="Ej: 4/52"/>
+<small class="text-muted">Formato: semanas pagadas/total semanas</small>
+</div>
+<div class="col-md-6 mb-3 campo-dinamico campo-oculto" id="p_dias_pago_div">
+<label class="form-label">Días de pago</label>
+<select class="form-control bg-dark2 text-white border-secondary" id="p_dias_pago">
+<option value="lunes">Lunes</option>
+<option value="martes">Martes</option>
+<option value="miércoles">Miércoles</option>
+<option selected="" value="jueves">Jueves</option>
+<option value="viernes">Viernes</option>
+<option value="sábado">Sábado</option>
+<option value="domingo">Domingo</option>
+</select>
+</div>
+<!-- CAMPOS PARA RMD -->
+<div class="col-md-6 mb-3 campo-dinamico campo-oculto" id="p_articulo_div">
+<label class="form-label">Artículo a devolver</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_articulo" placeholder="Ej: Moto Italika FT150"/>
+</div>
+<div class="col-md-6 mb-3 campo-dinamico campo-oculto" id="p_sucursal_div">
+<label class="form-label">Sucursal de devolución</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="p_sucursal" placeholder="Ej: Paseo de Montejo Mérida"/>
+</div>
+<!-- OBSERVACIONES SIEMPRE VISIBLE -->
+<div class="col-md-12 mb-3">
+<label class="form-label">Observaciones adicionales</label>
+<textarea class="form-control bg-dark2 text-white border-secondary" id="p_observaciones" placeholder="Detalles adicionales..." rows="3"></textarea>
+</div>
+</div>
+<div class="d-flex gap-2 flex-wrap justify-content-center mt-3">
+<button class="btn btn-custom" onclick="generarPromesa()">
+<i class="fas fa-file-alt me-2"></i>Generar Promesa
+              </button>
+<button class="btn btn-warning-custom" onclick="copiarPromesa()">
+<i class="fas fa-copy me-2"></i>Copiar al Portapapeles
+              </button>
+<button class="btn btn-secondary" onclick="limpiarPromesa()">
+<i class="fas fa-redo me-2"></i>Limpiar
+              </button>
+</div>
+<div class="mt-4">
+<label class="form-label">Texto generado:</label>
+<textarea class="form-control bg-dark2 text-white border-secondary" id="p_resultado" placeholder="Aquí aparecerá la promesa generada..." readonly="" rows="8"></textarea>
+</div>
+</div>
+</div>
+<!-- PESTAÑA PAGOS - MEJORADA CON CAMPOS DINÁMICOS -->
+<div class="tab-pane fade" id="pagos">
+<div class="card-custom">
+<h3><i class="fas fa-credit-card me-2"></i>Registro de Pagos</h3>
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">Nombre del cliente</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="pag_nombre" placeholder="Ej: Juan Pérez"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">ID Cliente (CRM)</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="pag_crm" placeholder="Ej: 1-1-115-3348"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Tipo de Pago</label>
+<select class="form-control bg-dark2 text-white border-secondary" id="pag_tipo" onchange="mostrarCamposPago()">
+<option value="">Selecciona tipo</option>
+<option value="esquema">Pago con Esquema (Plan)</option>
+<option value="intencion">Pago de Intención</option>
+<option value="liquidacion">Pago de Liquidación</option>
+<option value="rmd">RMD Realizado</option>
+</select>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Asesor responsable</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="pag_asesor" value="Ángel"/>
+</div>
+<!-- CAMPOS QUE SIEMPRE APARECEN -->
+<div class="col-md-4 mb-3 campo-dinamico" id="pag_fecha_div">
+<label class="form-label">Fecha de pago</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="pag_fecha" type="date"/>
+</div>
+<div class="col-md-4 mb-3 campo-dinamico" id="pag_monto_div">
+<label class="form-label">Monto</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="pag_monto" placeholder="Ej: 1426"/>
+</div>
+<!-- CAMPOS PARA PAGO CON ESQUEMA -->
+<div class="col-md-4 mb-3 campo-dinamico campo-oculto" id="pag_numero_div">
+<label class="form-label">Número de pago (Ej: 4/52)</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="pag_numero" placeholder="Ej: 4/52"/>
+<small class="text-muted">Formato: número de pago/total semanas</small>
+</div>
+<!-- CAMPOS PARA RMD -->
+<div class="col-md-6 mb-3 campo-dinamico campo-oculto" id="pag_articulo_div">
+<label class="form-label">Artículo devuelto</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="pag_articulo" placeholder="Ej: Lavadora Mabe 15kg"/>
+</div>
+<!-- OBSERVACIONES SIEMPRE VISIBLE -->
+<div class="col-md-12 mb-3">
+<label class="form-label">Observaciones</label>
+<textarea class="form-control bg-dark2 text-white border-secondary" id="pag_observaciones" placeholder="Detalles del pago..." rows="3"></textarea>
+</div>
+</div>
+<div class="d-flex gap-2 flex-wrap justify-content-center mt-3">
+<button class="btn btn-custom" onclick="generarPago()">
+<i class="fas fa-file-invoice-dollar me-2"></i>Generar Reporte
+              </button>
+<button class="btn btn-warning-custom" onclick="copiarPago()">
+<i class="fas fa-copy me-2"></i>Copiar al Portapapeles
+              </button>
+<button class="btn btn-secondary" onclick="limpiarPago()">
+<i class="fas fa-redo me-2"></i>Limpiar
+              </button>
+</div>
+<div class="mt-4">
+<label class="form-label">Reporte generado:</label>
+<textarea class="form-control bg-dark2 text-white border-secondary" id="pag_resultado" placeholder="Aquí aparecerá el reporte de pago..." readonly="" rows="8"></textarea>
+</div>
+</div>
+</div>
+<!-- PESTAÑA RMD - MEJORADA CON MAPA ESPECTACULAR -->
+<div class="tab-pane fade" id="rmd">
+<div class="card-custom">
+<h3>
+<i class="fas fa-undo-alt me-2"></i>Devolución de Artículos (RMD)
+            </h3>
+<div class="alert alert-info bg-dark2 border-info">
+<strong>RMD - CONSUMO</strong><br/>
+              El RMD (Recuperación de Mercancía Devuelta) es un proceso mediante
+              el cual el cliente devuelve el artículo adquirido para liquidar la
+              deuda generada específicamente por ese producto.
+            </div>
+<!-- CATEGORÍAS DE PRODUCTOS -->
+<h5 class="mt-4">Selecciona categoría del artículo:</h5>
+<div class="categoria-grid">
+<div class="categoria-item" onclick="seleccionarCategoria('television')">
+<div class="categoria-icon">
+<i class="fas fa-tv"></i>
+</div>
+<div>Televisión</div>
+</div>
+<div class="categoria-item" onclick="seleccionarCategoria('computo')">
+<div class="categoria-icon">
+<i class="fas fa-laptop"></i>
+</div>
+<div>Cómputo</div>
+</div>
+<div class="categoria-item" onclick="seleccionarCategoria('entretenimiento')">
+<div class="categoria-icon">
+<i class="fas fa-gamepad"></i>
+</div>
+<div>Entretenimiento</div>
+</div>
+<div class="categoria-item" onclick="seleccionarCategoria('linea_blanca')">
+<div class="categoria-icon">
+<i class="fas fa-blender"></i>
+</div>
+<div>Línea Blanca</div>
+</div>
+<div class="categoria-item" onclick="seleccionarCategoria('movilidad')">
+<div class="categoria-icon">
+<i class="fas fa-bicycle"></i>
+</div>
+<div>Movilidad</div>
+</div>
+<div class="categoria-item" onclick="seleccionarCategoria('muebles')">
+<div class="categoria-icon">
+<i class="fas fa-couch"></i>
+</div>
+<div>Muebles</div>
+</div>
+<div class="categoria-item" onclick="seleccionarCategoria('italika')">
+<div class="categoria-icon">
+<i class="fas fa-motorcycle"></i>
+</div>
+<div>Italika</div>
+</div>
+<div class="categoria-item" onclick="seleccionarCategoria('otro')">
+<div class="categoria-icon">
+<i class="fas fa-box"></i>
+</div>
+<div>Otro</div>
+</div>
+</div>
+<div class="row mt-4">
+<div class="col-md-6 mb-3">
+<label class="form-label">Nombre del cliente</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="rmd_nombre" placeholder="Ej: María López"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">ID Cliente (CRM)</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="rmd_crm" placeholder="Ej: 1-1-115-3348"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Artículo a devolver</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="rmd_articulo" placeholder="Ej: Lavadora Mabe 15kg"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Categoría seleccionada</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="rmd_categoria" readonly=""/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Motivo de devolución</label>
+<select class="form-control bg-dark2 text-white border-secondary" id="rmd_motivo">
+<option value="">Selecciona un motivo</option>
+<option value="defecto">Producto defectuoso</option>
+<option value="equivocado">Producto equivocado</option>
+<option value="no_satisfecho">Cliente no satisfecho</option>
+<option value="entrega_tardia">Entrega tardía</option>
+<option value="insolvencia">Insolvencia económica</option>
+<option value="otro">Otro</option>
+</select>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Fecha programada para devolución</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="rmd_fecha_devolucion" type="date"/>
+</div>
+<div class="col-md-12 mb-3">
+<label class="form-label">Sucursal para devolución</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="rmd_sucursal" placeholder="Ej: Paseo de Montejo Mérida"/>
+</div>
+<div class="col-md-12 mb-3">
+<label class="form-label">Observaciones / Estado del artículo</label>
+<textarea class="form-control bg-dark2 text-white border-secondary" id="rmd_obs" placeholder="Describa el estado del artículo, fallas, accesorios incluidos..." rows="3"></textarea>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Asesor responsable</label>
+<input class="form-control bg-dark2 text-white border-secondary" id="rmd_asesor" value="Ángel"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Contacto Asesor demo</label>
+<input class="form-control bg-dark2 text-white border-secondary" readonly="" value="📞 555 000 0000"/>
+</div>
+</div>
+<div class="d-flex gap-2 flex-wrap justify-content-center mt-3">
+<button class="btn btn-warning-custom" onclick="generarRMD()">
+<i class="fas fa-file-export me-2"></i>Generar Solicitud RMD
+              </button>
+<button class="btn btn-custom" onclick="generarRMDCompleto()">
+<i class="fas fa-file-contract me-2"></i>Generar RMD Completo
+              </button>
+<button class="btn btn-info-custom" onclick="copiarRMD()">
+<i class="fas fa-copy me-2"></i>Copiar al Portapapeles
+              </button>
+</div>
+<div class="mt-4">
+<label class="form-label">Solicitud generada:</label>
+<textarea class="form-control bg-dark2 text-white border-secondary" id="rmd_resultado" placeholder="Aquí aparecerá la solicitud RMD..." readonly="" rows="8"></textarea>
+</div>
+<!-- MAPA ESPECTACULAR -->
+<div class="mapa-container mt-5">
+<div class="mapa-header">
+<div>
+<i class="fas fa-map-marked-alt me-2"></i>
+<strong>Mapa de Sucursales para Devolución</strong>
+</div>
+<div class="text-white-50">
+<i class="fas fa-search-location me-1"></i>Encuentra tu
+                  sucursal más cercana
+                </div>
+</div>
+<iframe allowfullscreen="" class="mapa-frame" src="https://www.google.com/maps/d/embed?mid=1kxrQVNCzMzkCy_9MNXF-3LsbKiXmjRw&amp;ehbc=2E312F">
+</iframe>
+<div class="p-3 bg-dark2 text-center">
+<small class="text-muted">
+<i class="fas fa-info-circle me-1"></i>
+                  Para devoluciones, acude a cualquier sucursal Elektra o Banco
+                  Azteca con identificación oficial y comprobante de domicilio
+                </small>
+</div>
+</div>
+</div>
+</div>
+<!-- PESTAÑA TIPOS DE PAGO - MEJORADA CON TODOS LOS CANALES -->
+<div class="tab-pane fade" id="tipos">
+<div class="card-custom">
+<h3>
+<i class="fas fa-money-check-alt me-2"></i>Tipos de Pago Aceptados
+            </h3>
+<div class="alert alert-success border-success mb-4">
+<i class="fas fa-info-circle"></i>
+<strong>IMPORTANTE:</strong> Todos los pagos se reflejan en un
+              plazo de 24 a 48 horas hábiles
+            </div>
+<!-- CANALES DE PAGO -->
+<div class="canales-pago">
+<!-- TUTORIALES DE PAGO EN YOUTUBE -->
+<div class="canal-item">
+<div class="canal-header" style="margin-bottom: 20px;">
+<div class="d-flex align-items-center w-100">
+<div class="canal-icon">
+<i class="fab fa-youtube text-danger"></i>
+</div>
+<div class="flex-grow-1 ms-3">
+<h5 class="mb-1"><strong>Tutoriales: Cómo realizar pagos</strong></h5>
+<small class="text-muted">Video explicativos paso a paso</small>
+</div>
+<div class="badge bg-dark2 text-white border border-secondary">
+<i class="fas fa-play-circle me-1"></i>2 Videos
+      </div>
+</div>
+</div>
+<div class="tutoriales-grid mb-4">
+<div class="row g-3">
+<!-- TUTORIAL 1 -->
+<div class="col-md-6">
+<div class="tutorial-card p-3 border border-secondary rounded bg-dark">
+<div class="d-flex align-items-start mb-3">
+<!-- <div class="tutorial-icon rounded-circle bg-dark2 border border-accent d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+              <i class="fas fa-mobile-alt text-accent"></i>
+            </div> -->
+<div>
+<h6 class="mb-1"><strong>Tutorial 1: Pago en App</strong></h6>
+<small class="text-muted">Paso a paso en la aplicación</small>
+</div>
+</div>
+<!--  <div class="video-preview mb-3 rounded overflow-hidden position-relative bg-dark2 border border-secondary" style="aspect-ratio: 16/9;">
+            <div class="h-100 d-flex align-items-center justify-content-center bg-gradient">
+              <i class="fab fa-youtube text-danger" style="font-size: 2.5rem;"></i>
+            </div>
+            <div class="position-absolute top-50 start-50 translate-middle bg-dark2 bg-opacity-75 rounded-circle border border-white d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+              <i class="fas fa-play text-white"></i>
+            </div>
+          </div> -->
+<div class="d-flex gap-2">
+<button class="btn btn-sm btn-accent flex-grow-1" onclick="copiarTutorial1()">
+<i class="fas fa-copy me-1"></i>Copiar Link 1
+            </button>
+<button class="btn btn-sm btn-outline-secondary" onclick="verTutorial1()">
+<i class="fas fa-external-link-alt"></i>
+</button>
+</div>
+</div>
+</div>
+<!-- TUTORIAL 2 -->
+<div class="col-md-6">
+<div class="tutorial-card p-3 border border-secondary rounded bg-dark">
+<div class="d-flex align-items-start mb-3">
+<!-- <div class="tutorial-icon rounded-circle bg-dark2 border border-accent d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+              <i class="fas fa-credit-card text-accent"></i>
+            </div> -->
+<div>
+<h6 class="mb-1"><strong>Tutorial 2: Pago en Línea</strong></h6>
+<small class="text-muted">Portal web y tarjetas</small>
+</div>
+</div>
+<!--  <div class="video-preview mb-3 rounded overflow-hidden position-relative bg-dark2 border border-secondary" style="aspect-ratio: 16/9;">
+            <div class="h-100 d-flex align-items-center justify-content-center bg-gradient">
+              <i class="fab fa-youtube text-danger" style="font-size: 2.5rem;"></i>
+            </div>
+            <div class="position-absolute top-50 start-50 translate-middle bg-dark2 bg-opacity-75 rounded-circle border border-white d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+              <i class="fas fa-play text-white"></i>
+            </div>
+          </div> -->
+<div class="d-flex gap-2">
+<button class="btn btn-sm btn-accent flex-grow-1" onclick="copiarTutorial2()">
+<i class="fas fa-copy me-1"></i>Copiar Link 2
+            </button>
+<button class="btn btn-sm btn-outline-secondary" onclick="verTutorial2()">
+<i class="fas fa-external-link-alt"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- INFORMACIÓN ADICIONAL 
+  <div class="alert alert-dark border-info mt-3">
+    <div class="d-flex">
+      <div class="flex-shrink-0">
+        <i class="fas fa-info-circle text-info"></i>
+      </div>
+      <div class="flex-grow-1 ms-2">
+        <small>
+          <strong>Instrucciones:</strong> Copia el link del tutorial y envíalo por WhatsApp al cliente. 
+          Los videos explican paso a paso cómo realizar pagos desde diferentes plataformas.
+        </small>
+      </div>
+    </div>
+  </div>-->
+<!-- BOTÓN PARA VER TODOS 
+  <button class="btn btn-outline-accent w-100 mt-3" onclick="mostrarTodosTutoriales()">
+    <i class="fab fa-youtube me-2"></i>Ver todos los tutoriales
+  </button>-->
+</div>
+<!-- PAGO EN APLICACIÓN BAZ -->
+<div class="canal-item">
+<div class="canal-header">
+<div class="canal-icon">
+<i class="fas fa-mobile-alt"></i>
+</div>
+<div>
+<h5 class="mb-0">
+                      PAGO DIRECTAMENTE EN LA APLICACIÓN DE BAZ
+                    </h5>
+<small class="text-muted">App Entidad demo</small>
+</div>
+</div>
+<p>
+                  Realiza tus pagos desde la comodidad de tu celular a través de
+                  la aplicación oficial de Entidad demo.
+                </p>
+<div class="d-flex gap-2 mt-3">
+<button class="btn btn-primary btn-sm" onclick="copiarTexto('App Entidad demo')">
+<i class="fas fa-copy me-1"></i>Copiar Referencia
+                  </button>
+<button class="btn btn-success btn-sm" onclick="abrirAppBAZ()">
+<i class="fas fa-external-link-alt me-1"></i>Abrir App
+                  </button>
+</div>
+</div>
+<!-- PAGO EN SUCURSAL BAZ -->
+<div class="canal-item">
+<div class="canal-header">
+<div class="canal-icon">
+<i class="fas fa-university"></i>
+</div>
+<div>
+<h5 class="mb-0">DIRECTAMENTE EN LA SUCURSAL DE BAZ</h5>
+<small class="text-muted">Sucursales físicas</small>
+</div>
+</div>
+<p>
+                  Acude a cualquier sucursal Entidad demo o Elektra con tu
+                  número de cliente y identificación oficial.
+                </p>
+<img alt="Canales de pago" class="canal-image" onerror="imgFallback(this,'Canales de Pago')" src="https://lh3.googleusercontent.com/sitesv/AAzXCkcUqkBlr0ZScJgOiAwklx-8Z7s6XDUk8g4D_PSa_AMr18NhfmO5M8tlEmlpCRb567xdN9qwMQ6awAOEqxnb_v0cJWRFJqqdM4EN_WD4TaF8RLm0M0D52KnFroP5SiCep6KIoom2VdADdSE1b_rAMzlCSaWm6CD416knVAM6LLA5_rE70WOe1By1SsKSXozaIC-g9FFwnQWp5Yg4bLUl71QJyvzwKMfoUIvKegY=w1280"/>
+</div>
+<!-- PAGA FÁCIL -->
+<div class="canal-item">
+<div class="canal-header">
+<div class="canal-icon">
+<i class="fas fa-credit-card"></i>
+</div>
+<div>
+<h5 class="mb-0">PAGA FÁCIL</h5>
+<small class="text-muted">Pasarela de pago en línea</small>
+</div>
+</div>
+<p>
+                  Paga con tarjeta de crédito o débito a través de nuestra
+                  pasarela de pago segura en línea.
+                </p>
+<img alt="Paga Fácil" class="canal-image" onerror="imgFallback(this,'Paga Fácil')" src="https://lh3.googleusercontent.com/sitesv/AAzXCkcbGQsAcaVUS8EJrxCoJ5OrYIo4Uw0BgPUPsTSFNpXiaF5kRxuMsvwg5PkcVgf-9cAADkejMwQZ7sw2458SuCDlLM-L50NjvxY4s0-Xz7zd2ssotYawefZ5z93Iropse6LwIiUswmF2i5yaXKGKvj6VHKj40lv_ryyp19o7jUY-wNb0YIg8pbgrTOLGfIcpctW11hYfVQS_reonDGsNgizIjE-8_kE9vFZWbL4=w1280"/>
+<div class="d-flex gap-2 mt-3">
+<button class="btn btn-warning btn-sm w-100" onclick="abrirPagaFacil()">
+<i class="fas fa-external-link-alt me-1"></i>Ir a Paga Fácil
+                  </button>
+<button class="btn btn-info btn-sm" onclick="copiarLinkPagaFacil()">
+<i class="fas fa-copy me-1"></i>Copiar Link
+                  </button>
+</div>
+</div>
+<!-- 7-ELEVEN Y OXXO -->
+<div class="canal-item">
+<div class="canal-header">
+<div class="canal-icon">
+<i class="fas fa-store"></i>
+</div>
+<div>
+<h5 class="mb-0">7-ELEVEN Y OXXO</h5>
+<small class="text-muted">Aplica cobros extranjeros</small>
+</div>
+</div>
+<p>
+                  Realiza tus pagos en efectivo en cualquier tienda 7-Eleven u
+                  Oxxo. Aceptamos pagos extranjeros.
+                </p>
+<img alt="7-Eleven y Oxxo" class="canal-image" onerror="imgFallback(this,'7-Eleven y Oxxo')" src="https://lh3.googleusercontent.com/sitesv/AAzXCkf3TM-GXke0xyQqWwKwhcIWizpFbmd6Pg3o2DjXxlKcRrSlQ8MtWw6wVSNnwMsXSrI1jg-hoxDL9hWU2OeNVKz26VqJRQzgFn-Vf1X2P0TGzo5HZEnjZKKOnG8gyARb9cV1VSITTSo-K_veSnryDphrqMY75JYRDMQrsvD52oO_wIlyp8ucaZbY3znknJuYOPJm1VijgJ2O5totyDYM_S_qx6dy5hphgO79yGY=w1280"/>
+<div class="d-flex gap-2 mt-3">
+<button class="btn btn-dark btn-sm" onclick="copiarTexto('Pago en 7-Eleven/Oxxo')">
+<i class="fas fa-copy me-1"></i>Copiar Instrucciones
+                  </button>
+</div>
+</div>
+<!-- TRANSFERENCIA SPEI -->
+<div class="canal-item">
+<div class="canal-header">
+<div class="canal-icon">
+<i class="fas fa-mobile-alt"></i>
+</div>
+<div>
+<h5 class="mb-0">TRANSFERENCIA SPEI</h5>
+<small class="text-muted">CLABE interbancaria</small>
+</div>
+</div>
+<p>
+                  Realiza transferencias desde cualquier banco usando nuestra
+                  CLABE interbancaria.
+                </p>
+<div class="alert alert-warning bg-dark2 border-warning mt-3">
+<strong>CLABE:</strong> 000000000000000000<br/>
+<strong>Banco:</strong> Entidad demo<br/>
+<strong>Beneficiario:</strong> Grupo Elektra S.A. de C.V.
+                </div>
+<div class="d-flex gap-2 mt-3">
+<button class="btn btn-success btn-sm" onclick="copiarTexto('CLABE: 000000000000000000')">
+<i class="fas fa-copy me-1"></i>Copiar CLABE
+                  </button>
+</div>
+</div>
+<!-- TARJETA CRÉDITO/DÉBITO -->
+<div class="canal-item">
+<div class="canal-header">
+<div class="canal-icon">
+<i class="fas fa-credit-card"></i>
+</div>
+<div>
+<h5 class="mb-0">TARJETA DE CRÉDITO/DÉBITO</h5>
+<small class="text-muted">Vía telefónica o portal</small>
+</div>
+</div>
+<p>
+                  Paga con tu tarjeta de crédito o débito llamando a nuestro
+                  centro de atención o en el portal en línea.
+                </p>
+<div class="alert alert-info border-info mt-3">
+<i class="fas fa-phone me-2"></i>
+<strong>Teléfono:</strong> 800 900 4500<br/>
+<i class="fas fa-globe me-2"></i>
+<strong>Portal:</strong> www.elektra.mx/pagos
+                </div>
+</div>
+</div>
+<!-- RESUMEN DE MÉTODOS -->
+<div class="rfc-box mt-4">
+<h5><i class="fas fa-lightbulb me-2"></i>Recomendaciones:</h5>
+<ul class="list-unstyled">
+<li>
+<i class="fas fa-check-circle me-2 text-success"></i> Para
+                  pagos inmediatos: App BAZ o Sucursal
+                </li>
+<li>
+<i class="fas fa-check-circle me-2 text-success"></i> Para
+                  tarjetas internacionales: Paga Fácil
+                </li>
+<li>
+<i class="fas fa-check-circle me-2 text-success"></i> Para
+                  efectivo: 7-Eleven u Oxxo
+                </li>
+<li>
+<i class="fas fa-check-circle me-2 text-success"></i> Para
+                  transferencias: SPEI (24-48 horas)
+                </li>
+</ul>
+</div>
+</div>
+</div>
+<!-- PESTAÑA MAZ (sin cambios) -->
+<div class="tab-pane fade" id="maz">
+<div class="card-custom text-center">
+<h3><i class="fas fa-university me-2"></i>Información MAZ</h3>
+<p class="">Módulo en desarrollo...</p>
+</div>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* =========================================================
+   ACCESO BASICO (CLIENT-SIDE) - Password demo
+   - Overlay (no prompt): funciona incluso si el navegador bloquea prompts.
+   - Llave por archivo (pathname) para evitar “no pedir” por otro HTML.
+========================================================= */
+(function tvPasswordGate(){
+  const PASS = "demo";
+  const KEY = "tv_access_ok::" + (location.pathname || "file");
+
+  // Si ya se validó en esta pestaña para ESTE archivo, no volver a pedir.
+  try{
+    if (sessionStorage.getItem(KEY) === "1") return;
+  }catch(e){}
+
+  // Construye overlay
+  const overlay = document.createElement("div");
+  overlay.id = "tvGateOverlay";
+  overlay.innerHTML = `
+    <div id="tvGateCard" role="dialog" aria-modal="true" aria-label="Acceso">
+      <div id="tvGateTop">
+        <div style="font-size:20px;line-height:1">🔒</div>
+        <div style="flex:1">
+          <div style="font-weight:800;letter-spacing:.2px">Acceso restringido</div>
+          <div style="opacity:.9;font-size:13px">Ingresa la contraseña para usar esta herramienta</div>
+        </div>
+        <span class="badge-pill">TV</span>
+      </div>
+      <div id="tvGateBody">
+        <div id="tvGateError">Contraseña incorrecta. Intenta de nuevo.</div>
+        <p>Este acceso es una barrera básica (solo del lado del navegador).</p>
+        <form id="tvGateForm" autocomplete="off">
+          <label class="form-label" for="tvGatePass">Contraseña</label>
+          <div class="input-group">
+            <input id="tvGatePass" type="password" class="form-control" placeholder="demo" required />
+            <button class="btn btn-outline-secondary" type="button" id="tvGateToggle" title="Ver contraseña">👁️</button>
+          </div>
+          <div id="tvGateActions">
+            <button type="submit" class="btn btn-primary">Entrar</button>
+            <button type="button" class="btn btn-warning" id="tvGateExit">Salir</button>
+          </div>
+          <div id="tvGateHint">Tip demo: usa la contraseña demo.</div>
+        </form>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  document.body.style.overflow = "hidden";
+
+  const input = overlay.querySelector("#tvGatePass");
+  const err = overlay.querySelector("#tvGateError");
+  const form = overlay.querySelector("#tvGateForm");
+  const toggle = overlay.querySelector("#tvGateToggle");
+  const exitBtn = overlay.querySelector("#tvGateExit");
+
+  function fail(){
+    err.style.display = "block";
+    input.value = "";
+    input.focus();
+    overlay.querySelector("#tvGateCard").animate(
+      [{ transform: "translateX(0)" }, { transform: "translateX(-10px)" }, { transform: "translateX(10px)" }, { transform: "translateX(0)" }],
+      { duration: 260, iterations: 1 }
+    );
+  }
+  function unlock(){
+    try{ sessionStorage.setItem(KEY, "1"); }catch(e){}
+    overlay.remove();
+    document.body.style.overflow = "";
+  }
+
+  toggle.addEventListener("click", ()=>{
+    const isPass = input.type === "password";
+    input.type = isPass ? "text" : "password";
+    toggle.textContent = isPass ? "🙈" : "👁️";
+    toggle.title = isPass ? "Ocultar contraseña" : "Ver contraseña";
+    input.focus();
+  });
+exitBtn.addEventListener("click", ()=>{
+    // Vacía la página si no quiere entrar
+    document.documentElement.innerHTML = "";
+  });
+
+  form.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const val = (input.value || "").trim();
+    if (val === PASS) unlock();
+    else fail();
+  });
+
+  // foco inicial
+  setTimeout(()=>input.focus(), 50);
+})();
+
+
+</script>
+<script>
+      // ===== FUNCIONES GENERALES =====
+      // Función para formatear fecha correctamente
+      function formatearFecha(fechaInput) {
+        if (!fechaInput) {
+          return new Date().toLocaleDateString("es-MX");
+        }
+
+        const fecha = new Date(fechaInput);
+        fecha.setDate(fecha.getDate() + 1);
+
+        return fecha.toLocaleDateString("es-MX");
+      }
+
+      // Función para convertir CRM a SCL
+      // Reglas (según ejemplos del equipo):
+      // 1) CRM: 1-33-9546-287308  -> SCL: 01-33-09546-287308
+      // 2) CRM: 1-1-9305-1797769  -> SCL: 01-01-09305-1797769
+      // 3) CRM: 1-1-115-3348      -> SCL: 0101-00115-0334-8
+      // 4) CRM: 1-1-2048-9058     -> SCL: 0101-02048-0905-8
+      function convertirCRMtoSCL(crmInput) {
+        if (!crmInput) return "";
+
+        // Limpia espacios y caracteres raros, deja solo dígitos y guiones
+        const limpio = String(crmInput).trim().replace(/[^0-9\-]/g, "");
+        const partes = limpio.split("-").filter(Boolean);
+
+        if (partes.length !== 4) return "Formato inválido";
+
+        const pad2 = (v) => String(v).padStart(2, "0");
+        const pad5 = (v) => String(v).padStart(5, "0");
+
+        const zona = pad2(partes[0]);
+        const region = pad2(partes[1]);
+        const cuenta = pad5(partes[2]);
+        const consecutivo = String(partes[3]);
+
+        // Caso A: consecutivo largo (>= 6) => se conserva completo y se separa 01-33-.....
+        // Ej: 287308, 1797769
+        if (consecutivo.length >= 6) {
+          return `${zona}-${region}-${cuenta}-${consecutivo}`;
+        }
+
+        // Caso B: consecutivo corto (<= 5) => se paddea a 5 y se parte en 4 + verificador (último dígito)
+        // Ej: 3348 -> 03348 => 0334-8
+        const cons5 = pad5(consecutivo);
+        const sub = cons5.slice(0, 4);
+        const ver = cons5.slice(4);
+
+        // En este caso, zona+region se concatenan (0101-....)
+        return `${zona}${region}-${cuenta}-${sub}-${ver}`;
+      }
+
+// ===== BUSCADOR GLOBAL =====
+      function buscarEnPagina() {
+        const termino = document
+          .getElementById("globalSearch")
+          .value.toLowerCase();
+        if (!termino.trim()) {
+          alert("Por favor escribe algo para buscar");
+          return;
+        }
+
+        const tabs = document.querySelectorAll(".tab-pane");
+        let encontrado = false;
+
+        tabs.forEach((tab) => {
+          const contenido = tab.textContent.toLowerCase();
+          if (contenido.includes(termino)) {
+            const tabId = tab.id;
+            const tabLink = document.querySelector(`[href="#${tabId}"]`);
+            if (tabLink) {
+              // Activar la pestaña
+              tabLink.click();
+              encontrado = true;
+
+              // Resaltar el texto encontrado (simplificado)
+              const elementos = tab.querySelectorAll(
+                "p, li, span, div:not(.card-custom)"
+              );
+              elementos.forEach((el) => {
+                const texto = el.textContent;
+                if (texto.toLowerCase().includes(termino)) {
+                  el.style.backgroundColor = "rgba(255, 255, 0, 0.2)";
+                  el.style.borderRadius = "3px";
+                  el.style.padding = "2px";
+
+                  // Quitar el resaltado después de 5 segundos
+                  setTimeout(() => {
+                    el.style.backgroundColor = "";
+                  }, 5000);
+                }
+              });
+            }
+          }
+        });
+
+        if (!encontrado) {
+          alert("No se encontraron resultados para: " + termino);
+        }
+      }
+
+      // Permitir buscar con Enter
+      document
+        .getElementById("globalSearch")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            buscarEnPagina();
+          }
+        });
+
+      // ===== FUNCIONES PARA INICIO =====
+      function formatearSCL() {
+        const input = document.getElementById("sclInput").value.trim();
+        const scl = convertirCRMtoSCL(input);
+
+        if (scl === "Formato inválido") {
+          document.getElementById("sclResultado").textContent =
+            "❌ Formato inválido. Usa formato como: 1-1-115-3348";
+          document.getElementById("sclResultado").className =
+            "mt-3 fw-bold fs-5 text-danger";
+          return;
+        }
+
+        document.getElementById("sclResultado").textContent = `✅ SCL: ${scl}`;
+        document.getElementById("sclResultado").className =
+          "mt-3 fw-bold fs-5 text-success";
+      }
+
+      function copiarSCL() {
+        const texto = document
+          .getElementById("sclResultado")
+          .textContent.replace("✅ SCL: ", "")
+          .trim();
+
+        if (!texto || texto.startsWith("❌")) {
+          alert("Primero genera un SCL válido.");
+          return;
+        }
+
+        // Usa el copiador robusto (funciona mejor en file://)
+        copiarTexto(texto);
+      }
+      // ===== FUNCIONES PARA PROMESAS =====
+function mostrarCamposPromesa() {
+  const tipo = document.getElementById("p_tipo").value;
+  const campos = [
+    "p_pago_inicial_realizado_div",
+    "p_pago_semanal_realizado_div",
+    "p_pago_inicial_div",
+    "p_pago_semanal_div",
+    "p_semanas_div",
+    "p_dias_pago_div",
+    "p_articulo_div",
+    "p_sucursal_div"
+  ];
+
+  // Ocultar todos los campos dinámicos primero
+  campos.forEach((campoId) => {
+    const campo = document.getElementById(campoId);
+    if (!campo) return;
+    campo.classList.remove("campo-visible");
+    campo.classList.add("campo-oculto");
+  });
+
+  // Mostrar campos según tipo
+  switch (tipo) {
+    case "plan_recurrente":
+      document.getElementById("p_pago_inicial_realizado_div").classList.remove("campo-oculto");
+      document.getElementById("p_pago_inicial_realizado_div").classList.add("campo-visible");
+      document.getElementById("p_pago_semanal_realizado_div").classList.remove("campo-oculto");
+      document.getElementById("p_pago_semanal_realizado_div").classList.add("campo-visible");
+      break;
+
+    case "plan_pago":
+      document.getElementById("p_pago_inicial_div").classList.remove("campo-oculto");
+      document.getElementById("p_pago_inicial_div").classList.add("campo-visible");
+      document.getElementById("p_pago_semanal_div").classList.remove("campo-oculto");
+      document.getElementById("p_pago_semanal_div").classList.add("campo-visible");
+      document.getElementById("p_semanas_div").classList.remove("campo-oculto");
+      document.getElementById("p_semanas_div").classList.add("campo-visible");
+      document.getElementById("p_dias_pago_div").classList.remove("campo-oculto");
+      document.getElementById("p_dias_pago_div").classList.add("campo-visible");
+      break;
+
+    case "rmd":
+      document.getElementById("p_articulo_div").classList.remove("campo-oculto");
+      document.getElementById("p_articulo_div").classList.add("campo-visible");
+      document.getElementById("p_sucursal_div").classList.remove("campo-oculto");
+      document.getElementById("p_sucursal_div").classList.add("campo-visible");
+      break;
+  }
+}
+
+function generarPromesa() {
+  const tipo = document.getElementById("p_tipo").value;
+  const nombre = document.getElementById("p_nombre").value;
+  const crm = document.getElementById("p_crm").value;
+  const asesor = document.getElementById("p_asesor").value;
+  const fecha = document.getElementById("p_fecha").value;
+  const montoTotal = document.getElementById("p_monto").value;
+  const observaciones = document.getElementById("p_observaciones").value;
+
+  if (!tipo || !nombre || !crm || !fecha) {
+    alert("Por favor completa los campos obligatorios.");
+    return;
+  }
+
+  const fechaFormateada = formatearFecha(fecha);
+  const scl = convertirCRMtoSCL(crm);
+  const fechaHoy = new Date().toLocaleDateString("es-MX");
+
+  let promesa = "";
+
+  switch (tipo) {
+    case "plan_recurrente": {
+      const pagoInicialRealizado = document.getElementById("p_pago_inicial_realizado").value || "0";
+      const pagoSemanalRealizado = document.getElementById("p_pago_semanal_realizado").value || "0";
+
+      promesa = `Registro Plan Recurrente por la migración de ADC al nuevo CRM Mitrol
+
+PG ${fechaHoy}. Se le realiza el plan en el CRM, considerando que anteriormente ya había realizado su pago inicial por ${pagoInicialRealizado} y ya realizó 14 pagos semanales de ${pagoSemanalRealizado} cada uno quedando por cubrir 7 semanas asesor responsable ${asesor}.
+
+📅 Fecha plan: ${fechaFormateada}
+💰 Monto total: $${montoTotal}
+🔢 CRM: ${crm}
+🔢 SCL: ${scl}
+👨‍💼 Asesor: ${asesor}
+📝 Observaciones: ${observaciones}`;
+      break;
+    }
+
+    case "plan_pago": {
+      const pagoInicial = document.getElementById("p_pago_inicial").value || montoTotal;
+      const pagoSemanal = document.getElementById("p_pago_semanal").value || "1700";
+      const semanas = document.getElementById("p_semanas").value || "4/52";
+      const diasPago = document.getElementById("p_dias_pago").value;
+
+      // Formatear semanas (convertir 4/52 a "4 de 52 semanas")
+      let semanasFormateadas = semanas;
+      if (semanas.includes("/")) {
+        const partes = semanas.split("/");
+        semanasFormateadas = `${partes[0]} de ${partes[1]} semanas`;
+      }
+
+      promesa = `Registro de Plan de Pago
+
+PG ${fechaHoy} Pi el ${fechaFormateada} por $${pagoInicial} con abonos semanales de ${pagoSemanal} pesos. Días de pago los ${diasPago}, plazo ${semanasFormateadas} asesor responsable ${asesor}.
+
+📅 Fecha inicio: ${fechaFormateada}
+💰 Pago inicial (Pi): $${pagoInicial}
+💵 Pago semanal: $${pagoSemanal}
+🏦 Monto total: $${montoTotal}
+📆 Días de pago: ${diasPago}
+⏳ Plazo: ${semanasFormateadas}
+🔢 CRM: ${crm}
+🔢 SCL: ${scl}
+👨‍💼 Asesor: ${asesor}
+📝 Observaciones: ${observaciones}`;
+      break;
+    }
+
+    case "pago_intencion":
+      promesa = `Registro de Pago por Intención
+
+PG ${fechaHoy}. Pago de intención se acuerda para el ${fechaFormateada} por $${montoTotal}. Se le ofrecieron esquemas pero actualmente no cuenta con solvencia económica asesor responsable ${asesor}.
+
+📅 Fecha acordada: ${fechaFormateada}
+💰 Monto: $${montoTotal}
+🔢 CRM: ${crm}
+🔢 SCL: ${scl}
+👨‍💼 Asesor: ${asesor}
+📝 Observaciones: ${observaciones}`;
+      break;
+
+    case "liquidacion":
+      promesa = `Registro de Liquidación
+
+PG ${fechaHoy}. Se liquida el total del adeudo el ${fechaFormateada} con $${montoTotal} pesos asesor responsable ${asesor}.
+
+📅 Fecha liquidación: ${fechaFormateada}
+💰 Monto total: $${montoTotal}
+🔢 CRM: ${crm}
+🔢 SCL: ${scl}
+👨‍💼 Asesor: ${asesor}
+📝 Observaciones: ${observaciones}`;
+      break;
+
+    case "rmd": {
+      const articulo = document.getElementById("p_articulo").value || "Artículo varios";
+      const sucursal = document.getElementById("p_sucursal").value || "Sucursal por definir";
+      promesa = `Registro de un RMD
+
+PG ${fechaHoy}. Se genera RMD para el día ${fechaFormateada}. Cliente efectuará la devolución del artículo ${articulo} en la sucursal ${sucursal} asesor responsable ${asesor}.
+
+📅 Fecha devolución: ${fechaFormateada}
+📦 Artículo: ${articulo}
+📍 Sucursal: ${sucursal}
+🔢 CRM: ${crm}
+🔢 SCL: ${scl}
+👨‍💼 Asesor: ${asesor}
+📝 Observaciones: ${observaciones}`;
+      break;
+    }
+  }
+
+  document.getElementById("p_resultado").value = promesa;
+}
+
+function copiarPromesa() {
+  const texto = document.getElementById("p_resultado").value;
+  if (!texto.trim()) {
+    alert("Primero genera una promesa.");
+    return;
+  }
+  navigator.clipboard.writeText(texto).then(() => alert("✅ Promesa copiada al portapapeles"));
+}
+
+function limpiarPromesa() {
+  document.getElementById("p_nombre").value = "";
+  document.getElementById("p_crm").value = "";
+  document.getElementById("p_tipo").value = "";
+  document.getElementById("p_fecha").value = "";
+  document.getElementById("p_monto").value = "";
+  document.getElementById("p_pago_inicial_realizado").value = "";
+  document.getElementById("p_pago_semanal_realizado").value = "";
+  document.getElementById("p_pago_inicial").value = "";
+  document.getElementById("p_pago_semanal").value = "";
+  document.getElementById("p_semanas").value = "";
+  document.getElementById("p_dias_pago").value = "jueves";
+  document.getElementById("p_articulo").value = "";
+  document.getElementById("p_sucursal").value = "";
+  document.getElementById("p_observaciones").value = "";
+  document.getElementById("p_resultado").value = "";
+  mostrarCamposPromesa();
+}
+
+
+
+      // ===== FUNCIONES PARA PAGOS =====
+      function mostrarCamposPago() {
+        const tipo = document.getElementById("pag_tipo").value;
+        const campos = ["pag_numero_div", "pag_articulo_div"];
+
+        // Ocultar todos los campos dinámicos primero
+        campos.forEach((campoId) => {
+          const campo = document.getElementById(campoId);
+          campo.classList.remove("campo-visible");
+          campo.classList.add("campo-oculto");
+        });
+
+        // Mostrar campos según tipo
+        if (tipo === "esquema") {
+          document
+            .getElementById("pag_numero_div")
+            .classList.remove("campo-oculto");
+          document
+            .getElementById("pag_numero_div")
+            .classList.add("campo-visible");
+        } else if (tipo === "rmd") {
+          document
+            .getElementById("pag_articulo_div")
+            .classList.remove("campo-oculto");
+          document
+            .getElementById("pag_articulo_div")
+            .classList.add("campo-visible");
+        }
+      }
+
+      function generarPago() {
+        const tipo = document.getElementById("pag_tipo").value;
+        const nombre = document.getElementById("pag_nombre").value;
+        const crm = document.getElementById("pag_crm").value;
+        const asesor = document.getElementById("pag_asesor").value;
+        const fecha = document.getElementById("pag_fecha").value;
+        const monto = document.getElementById("pag_monto").value;
+        const observaciones =
+          document.getElementById("pag_observaciones").value;
+
+        if (!tipo || !nombre || !crm || !fecha || !monto) {
+          alert("Por favor completa los campos obligatorios.");
+          return;
+        }
+
+        const fechaFormateada = formatearFecha(fecha);
+        const scl = convertirCRMtoSCL(crm);
+
+        let reporte = "";
+
+        switch (tipo) {
+          case "esquema":
+            const numeroPago =
+              document.getElementById("pag_numero").value || "4/52";
+            // Separar el formato 4/52 para mostrar "4 de 52"
+            const partes = numeroPago.split("/");
+            const pagoActual = partes[0] || "4";
+            const totalSemanas = partes[1] || "52";
+
+            reporte = `Reporte de Pago con Esquema (Plan de pagos) Vigente
+Se registra pago por la cantidad de $${monto} el ${fechaFormateada}. Corresponde al pago ${pagoActual} de ${totalSemanas} semanas del esquema acordado asesor responsable ${asesor}.
+
+👤 Cliente: ${nombre}
+📅 Fecha: ${fechaFormateada}
+💰 Monto: $${monto}
+📊 Pago: ${pagoActual} de ${totalSemanas} semanas
+🔢 CRM: ${crm}
+🔢 SCL: ${scl}
+👨‍💼 Asesor: ${asesor}
+📝 Observaciones: ${observaciones}`;
+            break;
+
+          case "intencion":
+            reporte = `Reporte de Pago de intención
+Se registra pago de intención por la cantidad de $${monto} el ${fechaFormateada} asesor responsable ${asesor}.
+
+👤 Cliente: ${nombre}
+📅 Fecha: ${fechaFormateada}
+💰 Monto: $${monto}
+🔢 CRM: ${crm}
+🔢 SCL: ${scl}
+👨‍💼 Asesor: ${asesor}
+📝 Observaciones: ${observaciones}`;
+            break;
+
+          case "liquidacion":
+            reporte = `Reporte del pago de liquidación 
+Se registra pago por la cantidad de $${monto} realizando la liquidación total del adeudo el ${fechaFormateada} asesor responsable ${asesor}.
+
+👤 Cliente: ${nombre}
+📅 Fecha: ${fechaFormateada}
+💰 Monto: $${monto}
+✅ Estado: Liquidación total
+🔢 CRM: ${crm}
+🔢 SCL: ${scl}
+👨‍💼 Asesor: ${asesor}
+📝 Observaciones: ${observaciones}`;
+            break;
+
+          case "rmd":
+            const articulo =
+              document.getElementById("pag_articulo").value ||
+              "artículo devuelto";
+            reporte = `Registro de un RMD realizado 
+Se confirma la recepción y validación del artículo "${articulo}" por parte de la sucursal. Con la devolución realizada, el adeudo generado por dicho producto queda liquidado. Quedando pendiente los préstamos personales. Cliente informado y conforme con el proceso.
+
+👤 Cliente: ${nombre}
+📅 Fecha: ${fechaFormateada}
+📦 Artículo: ${articulo}
+💰 Monto aplicado: $${monto}
+🔢 CRM: ${crm}
+🔢 SCL: ${scl}
+👨‍💼 Asesor: ${asesor}
+📝 Observaciones: ${observaciones}`;
+            break;
+        }
+
+        document.getElementById("pag_resultado").value = reporte;
+      }
+
+      function copiarPago() {
+        const texto = document.getElementById("pag_resultado").value;
+        if (!texto.trim()) {
+          alert("Primero genera un reporte de pago.");
+          return;
+        }
+        navigator.clipboard
+          .writeText(texto)
+          .then(() => alert("✅ Reporte de pago copiado al portapapeles"));
+      }
+
+      function limpiarPago() {
+        document.getElementById("pag_nombre").value = "";
+        document.getElementById("pag_crm").value = "";
+        document.getElementById("pag_tipo").value = "";
+        document.getElementById("pag_fecha").value = "";
+        document.getElementById("pag_monto").value = "";
+        document.getElementById("pag_numero").value = "";
+        document.getElementById("pag_articulo").value = "";
+        document.getElementById("pag_observaciones").value = "";
+        document.getElementById("pag_resultado").value = "";
+        mostrarCamposPago();
+      }
+
+      // ===== FUNCIONES PARA RMD =====
+      function seleccionarCategoria(categoria) {
+        // Remover clase selected de todos los items
+        document.querySelectorAll(".categoria-item").forEach((item) => {
+          item.classList.remove("selected");
+        });
+
+        // Agregar clase selected al item clickeado
+        event.target.closest(".categoria-item").classList.add("selected");
+
+        // Asignar valor al campo oculto
+        document.getElementById("rmd_categoria").value = categoria;
+
+        // Sugerir artículo basado en categoría
+        const sugerencias = {
+          television: 'Televisor 55" 4K UHD',
+          computo: 'Laptop 15.6" Core i5',
+          entretenimiento: "Consola de videojuegos",
+          linea_blanca: "Lavadora 15kg automática",
+          movilidad: "Bicicleta eléctrica",
+          muebles: "Sala 3 plazas",
+          italika: "Moto Italika FT150",
+          otro: "Artículo varios",
+        };
+
+        if (sugerencias[categoria]) {
+          document.getElementById("rmd_articulo").value =
+            sugerencias[categoria];
+        }
+      }
+
+      function generarRMD() {
+        const nombre = document.getElementById("rmd_nombre").value;
+        const crm = document.getElementById("rmd_crm").value;
+        const articulo = document.getElementById("rmd_articulo").value;
+        const categoria = document.getElementById("rmd_categoria").value;
+        const motivo = document.getElementById("rmd_motivo").value;
+        const sucursal = document.getElementById("rmd_sucursal").value;
+        const fechaDevolucion = document.getElementById(
+          "rmd_fecha_devolucion"
+        ).value;
+        const obs = document.getElementById("rmd_obs").value;
+        const asesor = document.getElementById("rmd_asesor").value;
+
+        if (!nombre || !crm || !articulo || !motivo || !sucursal) {
+          alert(
+            "Por favor completa los campos obligatorios (Nombre, CRM, Artículo, Motivo, Sucursal)."
+          );
+          return;
+        }
+
+        const motivosTexto = {
+          defecto: "Producto defectuoso",
+          equivocado: "Producto equivocado",
+          no_satisfecho: "Cliente no satisfecho",
+          entrega_tardia: "Entrega tardía",
+          insolvencia: "Insolvencia económica",
+          otro: "Otro",
+        };
+
+        const scl = convertirCRMtoSCL(crm);
+        const fechaDevolucionFormateada = formatearFecha(fechaDevolucion);
+        const fechaHoy = new Date().toLocaleDateString("es-MX");
+
+        const resultado = `SOLICITUD DE DEVOLUCIÓN (RMD) - CONSUMO
+
+👤 CLIENTE: ${nombre}
+🔢 CRM: ${crm}
+🔢 SCL: ${scl}
+
+📦 ARTÍCULO: ${articulo}
+🏷️ CATEGORÍA: ${categoria}
+📝 MOTIVO: ${motivosTexto[motivo] || motivo}
+
+📍 SUCURSAL DEVOLUCIÓN: ${sucursal}
+📅 FECHA PROGRAMADA: ${fechaDevolucionFormateada}
+
+📋 OBSERVACIONES/ESTADO: ${obs || "Ninguna"}
+
+👨‍💼 ASESOR RESPONSABLE: ${asesor}
+CONTACTO RESPONSABLE: ASESOR DEMO
+
+⏰ FECHA SOLICITUD: ${fechaHoy}
+🔄 ESTADO: Pendiente de validación
+
+--- PROCESO RMD ---
+1. Validar estado del artículo
+2. Generar autorización RMD en CRM
+3. Programar recolección en sucursal
+4. Validación por Asesor demo
+5. Procesar reembolso/crédito
+
+⚠️ IMPORTANTE:
+• RMD solo liquida deuda del artículo devuelto
+• Préstamos personales quedan activos
+• Tiempo de validación: 24-48 horas`;
+
+        document.getElementById("rmd_resultado").value = resultado;
+      }
+
+      function generarRMDCompleto() {
+        generarRMD();
+        const texto = document.getElementById("rmd_resultado").value;
+
+        const complemento = `
+
+📋 INSTRUCCIONES PARA EL CLIENTE:
+1. Presentarse en sucursal ${document.getElementById("rmd_sucursal").value}
+2. Llevar identificación oficial
+3. Presentar el artículo completo con accesorios
+4. Llevar comprobante de domicilio
+5. Tomar fotos/video del artículo antes de entregar
+
+📸 EVIDENCIA REQUERIDA:
+• Fotos del artículo desde diferentes ángulos
+• Video mostrando número de serie
+• Foto de falla o defecto (si aplica)
+• Foto de accesorios incluidos
+
+✅ PASOS ASEGOR:
+1. Convencer al cliente de realizar la devolución
+2. Solicitar evidencia visual completa
+3. Confirmar dirección actual del cliente
+4. Registrar promesa en CRM como "Promesa RMD"
+5. Registrar también en SCL
+6. Reportar caso a Asesor demo
+
+🗺️ MAPA DE SUCURSALES:
+https://www.google.com/maps/d/u/0/viewer?mid=1kxrQVNCzMzkCy_9MNXF-3LsbKiXmjRw`;
+
+        document.getElementById("rmd_resultado").value += complemento;
+      }
+
+      function copiarRMD() {
+        const texto = document.getElementById("rmd_resultado").value;
+        if (!texto.trim()) {
+          alert("Primero genera una solicitud RMD.");
+          return;
+        }
+        navigator.clipboard
+          .writeText(texto)
+          .then(() => alert("✅ Solicitud RMD copiada al portapapeles"));
+      }
+
+      // ===== FUNCIONES PARA TIPOS DE PAGO =====
+      function copiarLinkVideo() {
+        const link = "https://youtu.be/dYCbRY3x-Nc";
+        navigator.clipboard
+          .writeText(link)
+          .then(() => alert("✅ Link del video copiado: " + link));
+      }
+
+      function abrirAppBAZ() {
+        window.open(
+          "https://www.bancoazteca.com.mx/app/app-banco-azteca.html",
+          "_blank"
+        );
+      }
+
+      function abrirPagaFacil() {
+        window.open(
+          "https://www.sclpcj.com.mx:7071/WSPlanesWeb/PWAAbono",
+          "_blank"
+        );
+      }
+
+      function copiarLinkPagaFacil() {
+        const link = "https://www.sclpcj.com.mx:7071/WSPlanesWeb/PWAAbono";
+        navigator.clipboard
+          .writeText(link)
+          .then(() => alert("✅ Link de Paga Fácil copiado: " + link));
+      }
+
+      // ===== INICIALIZACIÓN =====
+      document.addEventListener("DOMContentLoaded", function () {
+        // Establecer fecha actual por defecto
+        const hoy = new Date().toISOString().split("T")[0];
+
+        const fechaInputs = [
+          "w_fecha",
+          "p_fecha",
+          "pag_fecha",
+          "rmd_fecha_devolucion",
+        ];
+        fechaInputs.forEach((id) => {
+          const input = document.getElementById(id);
+          if (input) input.value = hoy;
+        });
+
+        // Configurar categorías RMD
+        document.querySelectorAll(".categoria-item")[0].click();
+
+        // Mostrar campos iniciales
+        mostrarCamposPromesa();
+        mostrarCamposPago();
+
+        // Poner foco en el buscador
+        document.getElementById("globalSearch").focus();
+      });
+
+
+
+
+      // ===== FUNCIONES PARA TUTORIALES YOUTUBE =====
+function copiarTutorial1() {
+  const link = "https://youtu.be/H2x-FZxrDW4?si=VNXZ3IDzQ_zNof-5";
+  navigator.clipboard.writeText(link)
+    .then(() => {
+      const btn = event.target.closest('button');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check me-1"></i>Copiado!';
+      btn.classList.remove('btn-accent');
+      btn.classList.add('btn-success');
+      
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.classList.remove('btn-success');
+        btn.classList.add('btn-accent');
+      }, 2000);
+    });
+}
+
+function copiarTutorial2() {
+  const link = "https://youtu.be/dYCbRY3x-Nc?si=y1tZzmrTRGig4yJf";
+  navigator.clipboard.writeText(link)
+    .then(() => {
+      const btn = event.target.closest('button');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check me-1"></i>Copiado!';
+      btn.classList.remove('btn-accent');
+      btn.classList.add('btn-success');
+      
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.classList.remove('btn-success');
+        btn.classList.add('btn-accent');
+      }, 2000);
+    });
+}
+
+function verTutorial1() {
+  window.open('https://youtu.be/H2x-FZxrDW4?si=VNXZ3IDzQ_zNof-5', '_blank', 'noopener,noreferrer');
+}
+
+function verTutorial2() {
+  window.open('https://youtu.be/dYCbRY3x-Nc?si=y1tZzmrTRGig4yJf', '_blank', 'noopener,noreferrer');
+}
+
+function mostrarTodosTutoriales() {
+  // Crear modal dinámico
+  const modalHtml = `
+    <div class="modal fade" id="tutorialesModal">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="background: var(--card); color: var(--text);">
+          <div class="modal-header border-secondary" style="border-bottom-color: var(--line) !important;">
+            <h5 class="modal-title">
+              <i class="fab fa-youtube me-2 text-danger"></i>Todos los Tutoriales
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <div class="card border-accent" style="background: var(--card);">
+                  <div class="card-header" style="background: var(--accent); color: white;">
+                    <strong>Tutorial 1: Pago en App BAZ</strong>
+                  </div>
+                  <div class="card-body">
+                    <p class="card-text">Aprende a realizar pagos desde la aplicación móvil de Entidad demo paso a paso.</p>
+                    <div class="d-grid gap-2">
+                      <button class="btn btn-accent" onclick="copiarTutorial1()">
+                        <i class="fas fa-copy me-2"></i>Copiar Link
+                      </button>
+                      <button class="btn btn-outline-accent" onclick="verTutorial1()">
+                        <i class="fas fa-external-link-alt me-2"></i>Abrir Video
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <div class="card border-accent" style="background: var(--card);">
+                  <div class="card-header" style="background: var(--accent); color: white;">
+                    <strong>Tutorial 2: Pago en Línea</strong>
+                  </div>
+                  <div class="card-body">
+                    <p class="card-text">Cómo pagar a través del portal web y con tarjeta de crédito/débito.</p>
+                    <div class="d-grid gap-2">
+                      <button class="btn btn-accent" onclick="copiarTutorial2()">
+                        <i class="fas fa-copy me-2"></i>Copiar Link
+                      </button>
+                      <button class="btn btn-outline-accent" onclick="verTutorial2()">
+                        <i class="fas fa-external-link-alt me-2"></i>Abrir Video
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary" style="border-top-color: var(--line) !important;">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  
+  // Insertar y mostrar modal
+  const modalContainer = document.createElement('div');
+  modalContainer.innerHTML = modalHtml;
+  document.body.appendChild(modalContainer);
+  
+  const modalElement = document.getElementById('tutorialesModal');
+  const modal = new bootstrap.Modal(modalElement);
+  modal.show();
+  
+  // Limpiar después de cerrar
+  modalElement.addEventListener('hidden.bs.modal', function() {
+    modalContainer.remove();
+  });
+}
+    </script>
+<script>
+  // Fallback LOCAL para imágenes: evita depender de dominios externos (placeholder.com) y funciona offline.
+  function imgFallback(img, texto) {
+    // Evita loop infinito si también fallara el fallback
+    img.onerror = null;
+
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="800" height="400">
+        <rect width="100%" height="100%" fill="#1e293b"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+              fill="#8fa3c4" font-family="Arial" font-size="40">
+          ${texto}
+        </text>
+      </svg>
+    `.trim();
+
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+</script>
+
+<script id="whatsappGeneratorScript">
+/* =========================================================
+   GENERADOR WHATSAPP — CIERRES (Plan / Intención / Liquidación)
+   Corrige errores: genPlan / genIntencion / genLiquidacion / genRecordatorio / genCambio
+========================================================= */
+(function(){
+  const $ = (id)=>document.getElementById(id);
+
+  function val(id){
+    const el = $(id);
+    return (el && (el.value ?? el.textContent) ? String(el.value ?? el.textContent) : "").trim();
+  }
+
+  function cleanAmount(raw){
+    // Mantiene números y punto; permite que el usuario escriba "$ 1,200" etc.
+    const s = String(raw || "").replace(/[^\d.]/g, "");
+    if(!s) return "";
+    const n = Number(s);
+    if(Number.isFinite(n)) return n.toString(); // sin formato para no romper copiado
+    return s;
+  }
+
+  function formatDMYFromISO(iso){
+    // iso: YYYY-MM-DD
+    if(!iso) return "";
+    const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!m) return iso;
+    return `${m[3]}/${m[2]}/${m[1]}`;
+  }
+
+  function pickFecha(){
+    const f = val("w_fecha");
+    return formatDMYFromISO(f) || "hoy";
+  }
+
+  function pickDiaCorte(){
+    const d = val("w_dias_corte");
+    return d ? d.charAt(0).toUpperCase() + d.slice(1) : "tu día de corte";
+  }
+
+  function ensureBasics(){
+    // No bloquea, solo completa lo esencial.
+    const nombre = val("w_nombre") || "(NOMBRE DEL CLIENTE)";
+    const crm = val("w_crm") || "(ID CLIENTE)";
+    const asesor = val("w_asesor") || "Entidad demo";
+    return { nombre, crm, asesor };
+  }
+
+  function setResultado(txt){
+    const box = $("w_resultado");
+    if(!box) return;
+    box.value = txt;
+    box.focus();
+    box.selectionStart = box.selectionEnd = box.value.length;
+  }
+
+  function genPlanImpl(){
+    const { nombre, crm, asesor } = ensureBasics();
+    const inicial = cleanAmount(val("w_inicial"));
+    const total = cleanAmount(val("w_total"));
+    const semanal = cleanAmount(val("w_semanal"));
+    const fecha = pickFecha();
+    const dia = pickDiaCorte();
+
+    // Mensaje: Plan de pagos (usa lo que exista; si falta, queda como placeholder)
+    const pInicial = inicial ? `$${inicial}` : "(monto inicial)";
+    const pSemanal = semanal ? `$${semanal}` : "(monto semanal)";
+    const pTotal = total ? `$${total}` : "(monto total)";
+
+    const msg = [
+      `Estimado(a) ${nombre},`,
+      ``,
+      `Le comparto la propuesta para regularizar su cuenta en Entidad demo.`,
+      `ID Cliente (CRM): ${crm}`,
+      ``,
+      `✅ Pago inicial: ${pInicial} — Fecha: ${fecha}`,
+      `✅ Pagos semanales: ${pSemanal} — Día de corte: ${dia}`,
+      `✅ Monto total a cubrir: ${pTotal}`,
+      ``,
+      `Por favor confirme “ACEPTO” y la hora exacta en la que realizará el pago inicial.`,
+      `Atte. ${asesor}`
+    ].join("\n");
+
+    setResultado(msg);
+  }
+
+  function genIntencionImpl(){
+    const { nombre, crm, asesor } = ensureBasics();
+    const monto = cleanAmount(val("w_total")) || cleanAmount(val("w_inicial")) || "(monto)";
+    const fecha = pickFecha();
+
+    const msg = [
+      `Estimado(a) ${nombre},`,
+      ``,
+      `Para mantener su cuenta en convenio, hoy necesitamos un pago de intención de $${monto}.`,
+      `ID Cliente (CRM): ${crm}`,
+      `Fecha: ${fecha}`,
+      ``,
+      `¿A qué hora exacta puede realizarlo hoy mismo? (monto y hora para registrar el compromiso).`,
+      `Atte. ${asesor}`
+    ].join("\n");
+
+    setResultado(msg);
+  }
+
+  function genLiquidacionImpl(){
+    const { nombre, crm, asesor } = ensureBasics();
+    const monto = cleanAmount(val("w_total")) || "(monto)";
+    const fecha = pickFecha();
+
+    const msg = [
+      `Estimado(a) ${nombre},`,
+      ``,
+      `Hoy podemos cerrar su cuenta con liquidación preferencial por $${monto} (válido solo hoy).`,
+      `ID Cliente (CRM): ${crm}`,
+      `Fecha: ${fecha}`,
+      ``,
+      `Confirme “LIQUIDO HOY” y le envío la referencia de pago.`,
+      `Atte. ${asesor}`
+    ].join("\n");
+
+    setResultado(msg);
+  }
+
+  function genRecordatorioImpl(){
+    const { nombre, crm, asesor } = ensureBasics();
+    const monto = cleanAmount(val("w_total")) || cleanAmount(val("w_inicial")) || "(monto)";
+    const fecha = pickFecha();
+
+    const msg = [
+      `Estimado(a) ${nombre}, le recuerdo su compromiso de pago por $${monto}.`,
+      `ID Cliente (CRM): ${crm}`,
+      `Fecha: ${fecha}`,
+      ``,
+      `Por favor indíqueme la hora exacta en la que realizará el pago para registrarlo.`,
+      `Atte. ${asesor}`
+    ].join("\n");
+
+    setResultado(msg);
+  }
+
+  function genCambioImpl(){
+    const { nombre, crm, asesor } = ensureBasics();
+    const fecha = pickFecha();
+
+    const msg = [
+      `Estimado(a) ${nombre},`,
+      ``,
+      `Le contacto para confirmar un cambio administrativo en el seguimiento de su cuenta.`,
+      `ID Cliente (CRM): ${crm}`,
+      `Fecha: ${fecha}`,
+      ``,
+      `¿Me confirma si este número cuenta con WhatsApp para enviarle la información y referencia de pago?`,
+      `Atte. ${asesor}`
+    ].join("\n");
+
+    setResultado(msg);
+  }
+
+  // Exponer a onclick=""
+  window.genPlan = genPlanImpl;
+  window.genIntencion = genIntencionImpl;
+  window.genLiquidacion = genLiquidacionImpl;
+  window.genRecordatorio = genRecordatorioImpl;
+  window.genCambio = genCambioImpl;
+})();
+</script>
+<script id="copyFixScript">
+/* =========================================================
+   COPIAR (robusto)
+   - Intenta Clipboard API (solo en contexto seguro: https)
+   - Si no, usa execCommand seleccionando el textarea
+   - Último recurso: prompt para copiar manual
+========================================================= */
+function copiarTexto(ref){
+  const el = document.getElementById(ref);
+  const raw = el ? (el.value ?? el.textContent ?? "") : (ref ?? "");
+  const text = String(raw).trim();
+
+  if(!text){
+    alert("No hay texto para copiar.");
+    return;
+  }
+
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text)
+      .then(() => toast?.("Copiado ✅"))
+      .catch(() => legacyCopy(el, text));
+  } else {
+    legacyCopy(el, text);
+  }
+}
+
+function legacyCopy(el, text){
+  try{
+    // Prefer seleccionar el textarea real (mejor para file://)
+    if(el && typeof el.select === "function"){
+      el.focus();
+      el.select();
+    } else {
+      // fallback: textarea temporal
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      el = ta;
+    }
+
+    const ok = !!(document.execCommand && document.execCommand("copy"));
+    if(ok){
+      toast?.("Copiado ✅");
+    } else {
+      throw new Error("execCommand returned false");
+    }
+
+    // limpiar textarea temporal si se creó
+    if(el && el.tagName === "TEXTAREA" && el.style.left === "-9999px"){
+      document.body.removeChild(el);
+    }
+  } catch (e){
+    // Último recurso: permitir copiar manualmente
+    window.prompt("Copia manualmente:", text);
+  }
+}
+</script>
+
+<script id="whatsappGeneratorV2">
+/* =========================================================
+   WhatsApp Generator (V2) - select + campos dinámicos
+========================================================= */
+function $(id){ return document.getElementById(id); }
+function val(id){ return ($(id)?.value ?? "").trim(); }
+function setText(id, t){ const el=$(id); if(el) el.value = t; }
+
+
+function formatSclId(crm){
+  const raw = (crm || "").trim();
+  if(!raw) return "";
+  try{
+    if(typeof convertirCRMtoSCL === "function"){
+      const v = convertirCRMtoSCL(raw);
+      return (v && v.trim()) ? v.trim() : raw;
+    }
+    if(typeof formatCRMtoSCL === "function"){
+      const v = formatCRMtoSCL(raw);
+      return (v && v.trim()) ? v.trim() : raw;
+    }
+  }catch(e){}
+  return raw;
+}
+function whatsTipoChange(){
+  const t = val("w_tipo_msg") || "plan_pago";
+
+  // Mostrar/Ocultar campos como en Promesas
+  const show = (gid, on) => { const el=$(gid); if(!el) return; el.classList.toggle("d-none", !on); };
+
+  const isPlan = (t === "plan_pago");
+  const isInt  = (t === "pago_intencion");
+  const isLiq  = (t === "liquidacion");
+  const isRec  = (t === "recordatorio");
+  const isCam  = (t === "cambio_admin");
+  const isRmd  = (t === "rmd" || t === "rmd_pp");
+
+  show("wgrp_inicial", isPlan);
+  show("wgrp_semanal", isPlan);
+  show("wgrp_corte",   isPlan || isRec);
+  show("wgrp_total",   isPlan || isInt || isLiq || isRec);
+  show("wgrp_fecha",   !isRmd); // RMD normalmente no requiere fecha; si la quieres, cámbialo a true
+
+  // generar automáticamente al cambiar (opcional)
+  generarWhatsApp();
+}
+
+function generarWhatsApp(){
+  const t = val("w_tipo_msg") || "plan_pago";
+  if(t === "plan_pago") return genPlan();
+  if(t === "pago_intencion") return genIntencion();
+  if(t === "liquidacion") return genLiquidacion();
+  if(t === "recordatorio") return genRecordatorio();
+  if(t === "cambio_admin") return genCambio();
+  if(t === "rmd") return genRmd(false);
+  if(t === "rmd_pp") return genRmd(true);
+}
+
+function genPlan(){
+  const nombre = val("w_nombre");
+  const crm = val("w_crm");
+  const idScl = formatSclId(crm);
+const inicial = val("w_inicial");
+  const total = val("w_total");
+  const semanal = val("w_semanal");
+  const corte = val("w_dias_corte");
+  const fecha = val("w_fecha");
+  const asesor = val("w_asesor") || "Tu asesor";
+
+  const msg =
+`Hola ${nombre}.
+Como acordamos vía telefónica, le confirmo su *PLAN DE PAGOS* para regularizar su cuenta (# Entidad demo: ${idScl}).
+
+✅ Pago inicial: $${inicial}
+✅ Pago semanal: $${semanal}
+✅ Monto total del convenio: $${total}
+✅ Día(s) de corte: ${corte}
+📅 Fecha de inicio: ${fecha}
+
+Le atendió ${asesor}, Entidad demo.`;
+  setText("w_resultado", msg);
+}
+
+function genIntencion(){
+  const nombre = val("w_nombre");
+  const crm = val("w_crm");
+  const idScl = formatSclId(crm);
+const total = val("w_total");
+  const asesor = val("w_asesor") || "Tu asesor";
+
+  const msg =
+`Hola ${nombre}.
+Para mantener su convenio activo y evitar avance de su cuenta, hoy requerimos *PAGO DE INTENCIÓN*.
+
+✅ Monto: $${total}
+(# Entidad demo: ${idScl})
+
+Le atendió ${asesor}, Entidad demo.`;
+  setText("w_resultado", msg);
+}
+
+function genLiquidacion(){
+  const nombre = val("w_nombre");
+  const crm = val("w_crm");
+  const idScl = formatSclId(crm);
+const total = val("w_total");
+  const fecha = val("w_fecha"); // requerida para liquidación
+  const asesor = val("w_asesor") || "Tu asesor";
+
+  const msg =
+`Hola ${nombre}.
+Le comparto la opción de *LIQUIDACIÓN* para cerrar su cuenta.
+
+✅ Monto de liquidación: $${total}
+📅 Fecha: ${fecha}
+(# Entidad demo: ${idScl})
+
+Le atendió ${asesor}, Entidad demo.`;
+  setText("w_resultado", msg);
+}
+
+function genRecordatorio(){
+  const nombre = val("w_nombre");
+  const crm = val("w_crm");
+  const idScl = formatSclId(crm);
+const total = val("w_total");
+  const corte = val("w_dias_corte");
+  const asesor = val("w_asesor") || "Tu asesor";
+
+  const msg =
+`Hola ${nombre}.
+Solo para recordarle su pago pendiente.
+
+✅ Monto: $${total}
+✅ Día(s) de corte: ${corte}
+(# Entidad demo: ${idScl})
+
+Le atendió ${asesor}, Entidad demo.`;
+  setText("w_resultado", msg);
+}
+
+function genCambio(){
+  const nombre = val("w_nombre");
+  const asesor = val("w_asesor") || "Tu asesor";
+
+  const msg =
+`Buenas tardes ${nombre}, le saluda ${asesor}, su asesor de Entidad demo.
+
+Le informo que este es mi nuevo número oficial a partir de hoy, debido a cambios administrativos. Por aquí podrá contactarme para cualquier gestión de su cuenta.
+
+Gracias por su comprensión. Quedo a su disposición.`;
+  setText("w_resultado", msg);
+}
+
+function genRmd(esPrestamoPersonal){
+  const nombre = val("w_nombre");
+  const asesor = val("w_asesor") || "Tu asesor";
+
+  const encabezado = esPrestamoPersonal
+    ? `Buenas tardes ${nombre}, como resultado de la conversación que sostuvimos vía telefónica, le envío la información correspondiente al proceso de revisión de su artículo (RMD - Préstamos Personales).`
+    : `Buenas tardes ${nombre}, como resultado de la conversación que sostuvimos vía telefónica, le envío la información correspondiente al proceso de revisión de su artículo.`;
+
+  const msg =
+`${encabezado}
+
+Para poder verificar si cumple con los requisitos y proceder con el proceso, le agradeceré que nos comparta la siguiente evidencia:
+
+📸 Imágenes claras del artículo desde diferentes ángulos (frontal, lateral y posterior).
+🎥 Video corto donde se aprecie el número de serie, el funcionamiento actual del producto y, en caso de daño, se muestre la falla o desperfecto.
+
+Una vez recibida la información, continuaremos con la revisión y validación para indicarle los pasos a seguir.
+
+Agradezco mucho su colaboración y tiempo.
+Le atendió ${asesor}, su asesor de crédito de Entidad demo.`;
+
+  setText("w_resultado", msg);
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+  if($("w_tipo_msg")) whatsTipoChange();
+});
+</script>
+<!-- Modal: Guía rápida SCL -->
+<div class="modal fade" id="sclHelpModal" tabindex="-1" aria-labelledby="sclHelpModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="sclHelpModalLabel">Guía rápida: Número de Cliente Único y búsqueda en SCL</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info mb-3">
+          <b>Tip:</b> En SCL algunos tramos se capturan con <b>ceros a la izquierda</b>. Si “no cumple con la regla”, agrega ceros.
+        </div>
+
+        <h6 class="mb-2">1) ¿Qué es el “Número de Cliente Único”?</h6>
+        <ul class="mb-3">
+          <li>Es un folio único por cliente (ej.: <b>1-1-1374-5417</b>).</li>
+          <li>El primer número suele indicar el país (<b>1 = México</b>).</li>
+          <li>El siguiente tramo corresponde al canal/origen de la línea de crédito (según tu tabla interna).</li>
+        </ul>
+
+        <h6 class="mb-2">2) Regla de búsqueda en SCL (formato)</h6>
+        <p class="mb-2">En SCL se captura así:</p>
+        <div class="p-3 rounded bg-light border mb-3" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;">
+          ZZ-RR-CCCCC-NNNNNNN
+        </div>
+        <ul class="mb-3">
+          <li><b>ZZ</b> = zona (2 dígitos)</li>
+          <li><b>RR</b> = región (2 dígitos)</li>
+          <li><b>CCCCC</b> = cuenta (5 dígitos) → si trae menos, rellena con ceros a la izquierda</li>
+          <li><b>NNNNNNN</b> = consecutivo → se transcribe igual (si aplica en tu formato)</li>
+        </ul>
+
+        <h6 class="mb-2">3) Ejemplos rápidos</h6>
+        <ul class="mb-0">
+          <li>CRM: <b>1-33-9546-287308</b> → SCL: <b>01-33-09546-287308</b></li>
+          <li>CRM: <b>1-1-9305-1797769</b> → SCL: <b>01-01-09305-1797769</b></li>
+          <li>CRM: <b>1-1-115-3348</b> → SCL: <b>0101-00115-0334-8</b></li>
+        </ul>
+
+        <hr class="my-3"/>
+        <div class="small text-muted">
+          <b>Seguridad:</b> La información es confidencial. Bloquea tu equipo cuando te ausentes y no divulgues datos fuera de tus labores.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entendido</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal: Escalas de negociación -->
+<div class="modal fade" id="negocioHelpModal" tabindex="-1" aria-labelledby="negocioHelpModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="negocioHelpModalLabel">Mini tutorial: Escalas de negociación (operación)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-warning">
+          <b>Regla:</b> intenta siempre negociar en este orden (de mayor a menor recuperación) y busca <b>pago inmediato</b>.
+        </div>
+
+        <ol class="mb-3">
+          <li class="mb-2">
+            <b>Saldo total del adeudo</b><br/>
+            Prioridad: que el cliente <b>liquide hoy</b>. Solicita el <b>saldo total</b> para pago inmediato.
+          </li>
+          <li class="mb-2">
+            <b>Pago único</b><br/>
+            Si no puede liquidar el total, ofrece la opción de <b>pago único</b> con el <b>máximo descuento</b> disponible (pago inmediato).
+          </li>
+          <li class="mb-2">
+            <b>Plan de pago semanal</b><br/>
+            Empieza proponiendo el plan <b>más alto</b> (para tener margen). Referencia operativa: <b>pago inicial ≈ 25%</b> del adeudo y <b>pago semanal mínimo</b> (según lineamientos).
+          </li>
+          <li class="mb-2">
+            <b>RMD del artículo adquirido</b><br/>
+            Si el crédito es de <b>Consumo / Telefonía y accesorios / Itálika</b>, prioriza la devolución del artículo para solventar.
+          </li>
+          <li>
+            <b>Pago parcial</b><br/>
+            Si no acepta beneficios, solicita un <b>pago parcial inmediato</b> (monto mínimo o proporcional al adeudo) para frenar escalamiento.
+          </li>
+        </ol>
+
+        <div class="small text-muted">
+          <b>Nota:</b> Mantén el control de la conversación: confirma <b>monto + hora</b> y registra el compromiso.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Listo</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal: Tipos de créditos -->
+<div class="modal fade" id="creditosHelpModal" tabindex="-1" aria-labelledby="creditosHelpModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="creditosHelpModalLabel">Mini tutorial: Tipos de créditos (qué opciones aplican)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+<p class="mb-3">
+  Identifica el <b>tipo de crédito</b> porque cambia qué opciones puedes ofrecer (según el manual) y qué te deja capturar el sistema.
+</p>
+
+<div class="mb-3">
+  <div class="fw-bold mb-1">1) Préstamos en efectivo</div>
+  <ul class="mb-2">
+    <li><b>Crédito personal</b> → Pago único / Plan de pago semanal.</li>
+    <li><b>Disposición de efectivo TAZ</b> → Pago único / Plan de pago semanal.</li>
+    <li><b>Renovación de préstamo</b> → Pago único / Plan de pago semanal.</li>
+    <li><b>Reestructura</b> → <span class="badge bg-secondary">Sin beneficios</span> (pide total del adeudo para hoy; 50% hoy y 50% la siguiente semana; o 30% hoy + pagos del 10% semanal).</li>
+  </ul>
+</div>
+
+<div class="mb-3">
+  <div class="fw-bold mb-1">2) Consumo</div>
+  <ul class="mb-2">
+    <li><b>Comercio o consumo</b> → Pago único / Plan de pago semanal / RMD.</li>
+    <li><b>Telefonía y accesorios</b> → Pago único / Plan de pago semanal / RMD.</li>
+    <li><b>Motocicleta o Italika</b> → Pago único / Plan de pago semanal / RMD.</li>
+  </ul>
+</div>
+
+<div class="mb-3">
+  <div class="fw-bold mb-1">3) Nómina</div>
+  <ul class="mb-2">
+    <li><b>Crédito de nómina</b> → <span class="badge bg-secondary">Sin beneficios</span> (total para hoy; 50/50; o 30% + 10% semanal).</li>
+    <li><b>Adelanto de nómina</b> → <span class="badge bg-secondary">Sin beneficios</span> (total para hoy; 50/50; o 30% + 10% semanal).</li>
+    <li><b>Bene Socio</b> → <span class="badge bg-secondary">Sin beneficios</span> (total para hoy; 50/50; o 30% + 10% semanal).</li>
+  </ul>
+</div>
+
+<div class="mb-3">
+  <div class="fw-bold mb-1">4) Tarjetas</div>
+  <ul class="mb-2">
+    <li><b>Tarjeta Azteca (TAZ)</b> → Pago único / Plan de pago semanal.</li>
+    <li><b>Tarjeta Oro (TOR)</b> → <span class="badge bg-secondary">Sin beneficios</span> (total para hoy; 50/50; o 30% + 10% semanal).</li>
+  </ul>
+</div>
+
+<div class="mb-3">
+  <div class="fw-bold mb-1">5) Créditos grupales</div>
+  <ul class="mb-2">
+    <li><b>Micronegocio</b> → Pago único / Plan de pago semanal.</li>
+    <li><b>Apoyo Mujeres</b> → Pago único / Plan de pago semanal.</li>
+  </ul>
+</div>
+
+<div class="mb-3">
+  <div class="fw-bold mb-1">6) Consumo antiguos</div>
+  <ul class="mb-2">
+    <li><b>Crédito auto</b> → <span class="badge bg-secondary">Sin beneficios</span> (total para hoy; 50/50; o 30% + 10% semanal).</li>
+    <li><b>Rentacenter</b> → <span class="badge bg-secondary">Sin beneficios</span> (total para hoy; 50/50; o 30% + 10% semanal).</li>
+  </ul>
+</div>
+
+<div class="alert alert-info mb-0">
+  <b>Tip:</b> Si el cliente pregunta “¿qué gano yo?”, apóyate en el mini tutorial de <b>beneficios vs consecuencias</b> (sin exagerar; usa solo lo autorizado).
+</div>
+</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Mini tutorial: Beneficios vs consecuencias -->
+<div class="modal fade" id="beneficiosHelpModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">⚖️ Beneficios y consecuencias (negociaciones con descuento)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-3">
+          Úsalo para explicar <b>por qué conviene cerrar hoy</b> sin sonar amenazante. Mantén el tono informativo y
+          utiliza <b>solo lo autorizado</b> por tu supervisor/guion.
+        </p>
+
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr>
+                <th style="width:50%">Beneficios</th>
+                <th style="width:50%">Consecuencias</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Se congelan intereses moratorios.</td>
+                <td>Juicio ejecutivo mercantil.</td>
+              </tr>
+              <tr>
+                <td>Descuento de intereses moratorios.</td>
+                <td>Diligencia en el domicilio (si rompe convenio o detiene pagos, se reintegra proceso).</td>
+              </tr>
+              <tr>
+                <td>Evitar diligencia del cobro por el total en el domicilio.</td>
+                <td>Penalización del 200% o 300% dictaminado por un juez.</td>
+              </tr>
+              <tr>
+                <td>Se detienen los llamados constantes a sus referencias.</td>
+                <td>Giro de pagaré en 300%.</td>
+              </tr>
+              <tr>
+                <td>Se detiene el cargo automático en la cuenta.</td>
+                <td>Tener que presentarse en juzgado 3 veces por semana.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-warning mb-0">
+          <b>Tip de lenguaje:</b> “Lo ideal es que lo regularicemos hoy para frenar el incremento y evitar que avance a
+          proceso; yo le ayudo con la opción más viable.”
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mini tutorial: Habilidades de Seguimiento -->
+<div class="modal fade" id="habilidadesHelpModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🧠 Habilidades de Seguimiento (presentación + sondeo)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <div class="fw-bold">Presentación</div>
+          <div class="text-muted small">
+            No importa el orden exacto, lo importante es <b>identificarte</b> y mantener control:
+            ¿Quién llama? ¿De dónde llama? ¿Para qué llama? ¿A quién busca?
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="fw-bold">Sondeo (qué es)</div>
+          <div class="text-muted small">
+            Lanza preguntas para que el cliente responda y así ajustar tu discurso.
+            Cada pregunta debe tener un <b>objetivo claro</b> y estar planteada para conducir a la respuesta esperada.
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="fw-bold mb-1">Preguntas cerradas (control)</div>
+            <ul class="mb-0">
+              <li><b>Control:</b> “¿Tiene alguna duda sobre lo que le indiqué?”</li>
+              <li><b>Alternativa:</b> “¿Prefiere que le regrese la llamada a las 10 o a las 12?”</li>
+              <li><b>Refleja:</b> “Así que desea dejar de recibir llamadas de Seguimiento, ¿verdad?”</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <div class="fw-bold mb-1">Preguntas abiertas (diagnóstico)</div>
+            <ul class="mb-0">
+              <li>“¿A qué se debe el motivo real de su atraso en el pago?”</li>
+              <li>“¿Cuál es su ingreso mensual actual?”</li>
+              <li>“¿De qué depende el pago?”</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="alert alert-info mt-3 mb-0">
+          <b>Tip:</b> Cierra el sondeo con una ruta: “Ok, entonces lo resolvemos así: hoy confirmamos <b>monto</b> y <b>hora</b>, y yo le mando el WhatsApp con el detalle.”
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+

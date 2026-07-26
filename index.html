@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador de contactos .BAT - Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    textarea { width: 100%; max-width: 800px; }
+    pre { background: #f5f5f5; padding: 15px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h2>Generador de bloques .BAT para contactos</h2>
+  <p>Pega desde Excel las columnas <strong>NOMBRE</strong> y <strong>TELEFONO</strong> aquí (separados por tabulador):</p>
+  <textarea id="input" rows="15" placeholder="Ejemplo:\nCLIENTE DEMO\t5550000001\n..."></textarea>
+  <br><br>
+  <button onclick="generar()">Generar bloques</button>
+
+  <h3>Resultado:</h3>
+  <pre id="output"></pre>
+
+  <script>
+  function generar() {
+    const input = document.getElementById("input").value.trim();
+    const lineas = input.split(/\r?\n/);
+    let resultado = "";
+    let contador = 1;
+
+    for (const linea of lineas) {
+      const columnas = linea.split('\t');
+      if (columnas.length >= 2) {
+        const nombre = columnas[0].trim().replace(/,/g, '');
+        const telefono = columnas[1].trim();
+        resultado += `set CONTACTO${contador}=${nombre},${telefono}\n`;
+
+        if (contador % 10 === 0) {
+          resultado += `\n:: ---- BLOQUE FINAL ${contador} ----\n\n`;
+        }
+
+        contador++;
+      }
+    }
+
+    // Agrega set TOTAL=N al final
+    resultado += `\nset TOTAL=${contador - 1}\n`;
+
+    document.getElementById("output").textContent = resultado || "No se generó ningún resultado. Revisa que exista nombre y teléfono separados por tabulador.";
+  }
+</script>
+
+</body>
+</html>

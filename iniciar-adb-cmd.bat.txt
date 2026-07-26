@@ -1,0 +1,16 @@
+Notas demo para conexion ADB.
+
+La version publica no incluye rutas locales, IPs, codigos de vinculacion ni datos de dispositivos.
+
+Flujo de referencia:
+
+1. Abrir platform-tools.
+2. Revisar dispositivos disponibles.
+3. Conectar dispositivo autorizado.
+4. Ejecutar pruebas en modo demo.
+
+Comandos de ejemplo:
+
+cd C:\Android\Sdk\platform-tools
+adb devices
+adb connect 192.168.0.100:5555

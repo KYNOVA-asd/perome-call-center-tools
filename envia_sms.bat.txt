@@ -1,0 +1,13 @@
+Archivo demo del flujo de SMS automatizados.
+
+Esta version no contiene nombres reales, telefonos reales, rutas locales ni comandos de envio activos.
+Se conserva solo como referencia visual para explicar el proceso:
+
+1. Cargar contactos de ejemplo.
+2. Preparar mensaje base.
+3. Previsualizar datos antes de enviar.
+4. Confirmar manualmente cualquier envio real fuera de esta demo.
+
+Para capturas de portafolio usar:
+- CLIENTE DEMO UNO / 5550000001
+- CLIENTE DEMO DOS / 5550000002

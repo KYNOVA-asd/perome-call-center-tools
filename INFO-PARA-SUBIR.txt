@@ -1,0 +1,4 @@
+Repo sugerido: perome-call-center-tools
+Git pendiente: https://github.com/KYNOVA-asd/perome-call-center-tools
+Tipo: Solo desarrollo
+Nota: Subir sin datos reales, rutas locales ni configuraciones privadas. Usar sms_automation_preview.py para capturas del flujo SMS.
